@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Português</title>
+  <link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#">Português <span>do Brasil</span></a>
+    <nav id="nav"></nav>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <span class="toolbar-label">Self-test</span>
+      <div class="seg" role="group" aria-label="Self-test mode">
+        <button type="button" data-mode="">Show all</button>
+        <button type="button" data-mode="test-pt">Hide Portuguese</button>
+        <button type="button" data-mode="test-en">Hide English</button>
+      </div>
+      <span class="toolbar-hint">In a hide mode, click a card to reveal it.</span>
+    </div>
+    <div id="content"></div>
+  </main>
+
+  <script src="app/render.js"></script>
+  <script src="data/_manifest.js"></script>
+</body>
+</html>

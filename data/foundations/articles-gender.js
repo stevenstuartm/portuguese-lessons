@@ -1,0 +1,146 @@
+PT.register({
+  id: "articles-gender",
+  title: "Articles, Gender & Contractions",
+  intro: "Every noun is masculine or feminine, and the small words around it change to match. This topic covers “the” and “a,” how to tell a noun's gender, plurals, and the short merged words like *do* and *na*.",
+  sections: [
+    {
+      type: "concept",
+      title: "Every noun has a gender",
+      points: [
+        "Every noun is either **masculine** or **feminine**, even objects. It is a grammar label, not a meaning: a table is not “female.”",
+        "The words around a noun (“the,” “a,” “my,” adjectives) change to match its gender.",
+        "Most nouns ending in **-o** are masculine. Most ending in **-a** are feminine.",
+      ],
+      examples: [
+        { pt: "o livro", say: "oo LEE-vroo", en: "the book (masculine)" },
+        { pt: "a mesa", say: "uh MAY-zuh", en: "the table (feminine)" },
+      ],
+    },
+    {
+      type: "table",
+      title: "“The” and “a”",
+      sayCols: [2, 4],
+      columns: ["", "Masculine", "Says", "Feminine", "Says"],
+      rows: [
+        ["the (one)", "o", "oo", "a", "uh"],
+        ["the (more than one)", "os", "oos", "as", "uhs"],
+        ["a / an", "um", "ũ", "uma", "Ũ-muh"],
+        ["some", "uns", "ũs", "umas", "Ũ-muhs"],
+      ],
+    },
+    {
+      type: "tip",
+      text: "Portuguese uses “the” more than English: *O café é bom.* = Coffee is good. In São Paulo people also put it before names: *a Maria*, *o João*.",
+    },
+    {
+      type: "table",
+      title: "Endings that tell you the gender",
+      columns: ["Ending", "Usually", "Examples"],
+      rows: [
+        ["-o", "masculine", "*o carro* (car), *o livro* (book)"],
+        ["-a", "feminine", "*a casa* (house), *a mesa* (table)"],
+        ["-ção, -são", "feminine", "*a informação* (information), *a televisão* (TV)"],
+        ["-dade", "feminine", "*a cidade* (city), *a verdade* (truth)"],
+        ["-agem", "feminine", "*a viagem* (trip), *a garagem* (garage)"],
+        ["-ão (other words)", "masculine", "*o pão* (bread), *o avião* (airplane)"],
+        ["-ema, -ama", "masculine", "*o problema* (problem), *o programa* (program)"],
+        ["-or", "masculine", "*o amor* (love), *o calor* (heat)"],
+        ["-e, -l, -r, -z", "either: learn with the word", "*o leite* (milk), *a noite* (night), *o hotel*, *a luz* (light)"],
+      ],
+    },
+    {
+      type: "cards",
+      title: "Common exceptions",
+      intro: "Common words that break the ending patterns.",
+      items: [
+        { pt: "o dia", say: "oo JEE-uh", en: "the day", ex: ["Bom dia!", "Good morning!"], note: "Masculine, though it ends in -a." },
+        { pt: "o mapa", say: "oo MAH-puh", en: "the map", note: "Masculine, though it ends in -a." },
+        { pt: "o sofá", say: "oo soh-FAH", en: "the sofa", note: "Masculine, though it ends in -a." },
+        { pt: "o planeta", say: "oo plah-NAY-tuh", en: "the planet", note: "Masculine, though it ends in -a." },
+        { pt: "o idioma", say: "oo ee-jee-Õ-muh", en: "the language", note: "Masculine, like other -ma words." },
+        { pt: "a mão", say: "uh mãw", en: "the hand", note: "Feminine, though most -ão words are masculine." },
+        { pt: "a foto", say: "uh FAW-too", en: "the photo", note: "Short for *a fotografia*, so it stays feminine." },
+        { pt: "a moto", say: "uh MAW-too", en: "the motorcycle", note: "Short for *a motocicleta*, so it stays feminine." },
+        { pt: "a flor", say: "uh flohr", en: "the flower", note: "Feminine, though most -or words are masculine." },
+        { pt: "a dor", say: "uh dohr", en: "the pain", note: "Feminine, though most -or words are masculine." },
+      ],
+    },
+    {
+      type: "concept",
+      title: "Describing words match too",
+      points: [
+        "A describing word (adjective) usually comes **after** the noun, and takes the same gender and number.",
+        "Words ending in **-o** switch to **-a** for feminine. Add **-s** for plural.",
+        "Words ending in **-e** or a consonant usually stay the same for both genders: *grande* (big), *azul* (blue).",
+        "Many words for people also have both forms: *o amigo / a amiga* (friend), *o professor / a professora* (teacher).",
+      ],
+      examples: [
+        { pt: "o carro novo", say: "oo KAH-hoo NOH-voo", en: "the new car" },
+        { pt: "a casa nova", say: "uh KAH-zuh NAW-vuh", en: "the new house" },
+        { pt: "os carros novos", say: "oos KAH-hoos NAW-voos", en: "the new cars" },
+        { pt: "a casa grande", say: "uh KAH-zuh GRÃ-jee", en: "the big house" },
+      ],
+    },
+    {
+      type: "patterns",
+      title: "Making plurals",
+      intro: "Most words just add *-s*. These are the other patterns.",
+      items: [
+        { from: "most words", to: "+ s", words: [
+          { pt: "casa → casas", say: "KAH-zuhs", en: "houses" },
+          { pt: "carro → carros", say: "KAH-hoos", en: "cars" },
+        ] },
+        { from: "-m", to: "-ns", words: [
+          { pt: "homem → homens", say: "AW-mẽys", en: "men" },
+          { pt: "viagem → viagens", say: "vee-AH-zhẽys", en: "trips" },
+        ] },
+        { from: "-r · -z · -s", to: "+ es", rule: "For words ending in *-s*, only when the last syllable is stressed.", words: [
+          { pt: "flor → flores", say: "FLOH-rees", en: "flowers" },
+          { pt: "luz → luzes", say: "LOO-zees", en: "lights" },
+          { pt: "mês → meses", say: "MAY-zees", en: "months" },
+        ] },
+        { from: "-l", to: "-is", words: [
+          { pt: "hotel → hotéis", say: "oh-TEHYS", en: "hotels" },
+          { pt: "animal → animais", say: "ah-nee-MAIS", en: "animals" },
+          { pt: "azul → azuis", say: "ah-ZOOYS", en: "blue (plural)" },
+        ] },
+        { from: "-ão", to: "-ões (most)", rule: "Some words take *-ães* or *-ãos* instead. Learn those with the word.", words: [
+          { pt: "avião → aviões", say: "ah-vee-ÕYS", en: "airplanes" },
+          { pt: "pão → pães", say: "pãys", en: "breads" },
+          { pt: "mão → mãos", say: "mãws", en: "hands" },
+        ] },
+      ],
+    },
+    {
+      type: "tip",
+      text: "In casual speech you'll often hear the plural *-s* only on the first word: *as casa*. You'll understand it. You don't need to copy it.",
+    },
+    {
+      type: "table",
+      title: "Contractions",
+      intro: "When *de*, *em*, *a* or *por* comes right before *o / a / os / as*, the two merge into one word. This always happens.",
+      columns: ["", "+ o", "+ a", "+ os", "+ as"],
+      rows: [
+        ["*de* (of, from)", "do", "da", "dos", "das"],
+        ["*em* (in, on, at)", "no", "na", "nos", "nas"],
+        ["*a* (to)", "ao", "à", "aos", "às"],
+        ["*por* (through, by)", "pelo", "pela", "pelos", "pelas"],
+        ["*para* (for, to), spoken", "pro", "pra", "pros", "pras"],
+      ],
+    },
+    {
+      type: "cards",
+      title: "Contractions in use",
+      items: [
+        { pt: "do / da", say: "doo / duh", en: "of the; from the", ex: ["o carro do João", "João's car"], note: "Portuguese has no *'s*. It says “the car of João.”" },
+        { pt: "no / na", say: "noo / nuh", en: "in the; on the; at the", ex: ["Estou na casa da minha mãe.", "I'm at my mother's house."] },
+        { pt: "pro / pra", say: "proo / prah", en: "to the; for the", tag: "casual", ex: ["Vou pra praia.", "I'm going to the beach."], note: "The everyday way to say “to” a place." },
+        { pt: "ao / à", say: "ow / ah", en: "to the", ex: ["Vou ao mercado.", "I'm going to the market."], note: "More common in writing. In speech: *pro / pra*." },
+        { pt: "pelo / pela", say: "PAY-loo / PAY-luh", en: "through the; by the; for the", ex: ["Obrigado pela ajuda.", "Thanks for the help."] },
+        { pt: "num / numa", say: "nũ / NŨ-muh", en: "in a; at a", ex: ["Moro num apartamento.", "I live in an apartment."], note: "*em* + *um / uma*." },
+        { pt: "dele / dela", say: "DAY-lee / DEH-luh", en: "his / her", note: "*de* + *ele / ela*, literally “of him / of her” (see Pronouns)." },
+        { pt: "nesse / nessa", say: "NAY-see / NEH-suh", en: "in this; in that", ex: ["Nesse dia, eu não trabalho.", "On that day, I don't work."], note: "*em* + *esse / essa*. With *de*: *desse / dessa*." },
+      ],
+    },
+  ],
+});

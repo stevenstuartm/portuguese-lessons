@@ -1,0 +1,93 @@
+PT.register({
+  id: "family-gatherings",
+  title: "Family Gatherings",
+  intro: "Arriving, eating, talking and leaving at a family meal, plus birthdays and holidays. Family words are in Family & People.",
+  sections: [
+    {
+      type: "concept",
+      title: "What to expect",
+      points: [
+        "You'll be offered food more than once. Saying no once is normal; people will insist.",
+        "Relatives ask personal questions freely (about weight, marriage, money). It's affection, not rudeness.",
+        "Leaving takes a while: expect several rounds of goodbyes.",
+        "It's normal to bring something, like a dessert or drinks.",
+      ],
+    },
+    {
+      type: "cards",
+      title: "Arriving",
+      items: [
+        { pt: "Licença!", say: "lee-SẼ-suh", en: "Excuse me! (on entering a home)", note: "Short for *Com licença*." },
+        { pt: "Trouxe uma coisinha.", say: "TROH-see Ũ-muh koy-ZEE-nyuh", en: "I brought a little something." },
+        { pt: "Que casa linda!", say: "kee KAH-zuh LĨ-duh", en: "What a beautiful home!" },
+        { pt: "Fica à vontade.", say: "FEE-kuh ah võ-TAH-jee", en: "Make yourself at home.", tag: "you'll hear" },
+        { pt: "Senta aí!", say: "SẼ-tuh ah-EE", en: "Have a seat!", tag: "you'll hear" },
+        { pt: "Lembra de mim?", say: "LẼ-bruh jee mĩ", en: "Remember me?", tag: "you'll hear" },
+        { pt: "Nossa, como você cresceu!", say: "NAW-suh KÕ-moo voh-SAY kreh-SEHW", en: "Wow, how you've grown!", note: "What relatives say to children." },
+      ],
+    },
+    {
+      type: "cards",
+      title: "At the table",
+      items: [
+        { pt: "Já comeu?", say: "zhah koh-MEHW", en: "Have you eaten?", tag: "you'll hear" },
+        { pt: "Come mais! / Repete!", say: "KAW-mee mais / heh-PEH-chee", en: "Eat more! / Have seconds!", tag: "you'll hear" },
+        { pt: "Tô satisfeito, obrigado.", say: "toh sah-chees-FAY-too oh-bree-GAH-doo", en: "I'm full, thank you.", note: "The polite way to refuse more food. Women say *satisfeita*." },
+        { pt: "Tá uma delícia!", say: "tah Ũ-muh deh-LEE-syuh", en: "It's delicious!" },
+        { pt: "Quem fez?", say: "kẽy fays", en: "Who made it?", note: "Asking is a compliment to the cook." },
+        { pt: "Me passa o arroz?", say: "mee PAH-suh oo ah-HOHS", en: "Can you pass the rice?" },
+        { pt: "Saúde!", say: "sah-OO-jee", en: "Cheers!" },
+        { pt: "Posso ajudar?", say: "PAW-soo ah-zhoo-DAR", en: "Can I help?" },
+        { pt: "Deixa que eu lavo a louça.", say: "DAY-shuh kee ehw LAH-voo uh LOH-suh", en: "Let me wash the dishes." },
+      ],
+    },
+    {
+      type: "cards",
+      title: "Talking",
+      items: [
+        { pt: "Como vai a família?", say: "KÕ-moo vai uh fah-MEE-lyuh", en: "How's the family?" },
+        { pt: "Me conta as novidades!", say: "mee KÕ-tuh uhs noh-vee-DAH-jees", en: "Tell me what's new!" },
+        { pt: "Que saudade!", say: "kee sow-DAH-jee", en: "I've missed you so much!" },
+        { pt: "E aí, quando vai casar?", say: "ee ah-EE KWÃ-doo vai kah-ZAR", en: "So, when are you getting married?", tag: "you'll hear" },
+        { pt: "Você engordou! / Você emagreceu!", say: "voh-SAY ẽ-gor-DOH / voh-SAY eh-mah-greh-SEHW", en: "You've put on weight! / You've lost weight!", tag: "you'll hear", note: "Said openly, and usually kindly meant." },
+      ],
+    },
+    {
+      type: "cards",
+      title: "Leaving",
+      items: [
+        { pt: "Já vou indo.", say: "zhah voh Ĩ-doo", en: "I'm heading off." },
+        { pt: "Ah, fica mais um pouco!", say: "ah FEE-kuh mais ũ POH-koo", en: "Oh, stay a little longer!", tag: "you'll hear" },
+        { pt: "Leva um pouco pra casa!", say: "LEH-vuh ũ POH-koo prah KAH-zuh", en: "Take some home!", tag: "you'll hear" },
+        { pt: "Obrigado por tudo, tava tudo ótimo.", say: "oh-bree-GAH-doo poor TOO-doo TAH-vuh TOO-doo AW-chee-moo", en: "Thanks for everything, it was all great.", note: "*tava* is short for *estava* (was)." },
+        { pt: "Manda notícia quando chegar.", say: "MÃ-duh noh-CHEE-syuh KWÃ-doo sheh-GAR", en: "Let us know when you get home.", tag: "you'll hear", note: "Send a quick message when you arrive. It's expected." },
+        { pt: "Vai com Deus.", say: "vai kõ DEHWS", en: "Go with God. (safe travels)", tag: "you'll hear", note: "Reply: *Amém* or *Fica com Deus*." },
+      ],
+    },
+    {
+      type: "cards",
+      title: "Birthdays and holidays",
+      items: [
+        { pt: "Parabéns!", say: "pah-rah-BẼYS", en: "Happy birthday! / Congratulations!" },
+        { pt: "Parabéns pra você", say: "pah-rah-BẼYS prah voh-SAY", en: "the birthday song", note: "Sung at every party, followed by cake and *brigadeiros*." },
+        { pt: "Felicidades!", say: "feh-lee-see-DAH-jees", en: "Best wishes!" },
+        { pt: "Boas festas!", say: "BOH-uhs FEHS-tuhs", en: "Happy holidays!" },
+        { pt: "o almoço de domingo", say: "oo ow-MOH-soo jee doh-MĨ-goo", en: "Sunday lunch", note: "The classic weekly family gathering." },
+        { pt: "a ceia de Natal", say: "uh SAY-uh jee nah-TOW", en: "Christmas Eve dinner", note: "The main celebration is on the night of the 24th." },
+        { pt: "o amigo secreto", say: "oo ah-MEE-goo seh-KREH-too", en: "Secret Santa", note: "A fixture at Christmas gatherings." },
+      ],
+    },
+    {
+      type: "dialogue",
+      title: "Arriving for Sunday lunch",
+      lines: [
+        ["Aunt", "Oi, querido! Que saudade! Entra, fica à vontade.", "Hi, dear! I've missed you! Come in, make yourself at home."],
+        ["You", "Oi, tia! Trouxe uma coisinha pra sobremesa.", "Hi, auntie! I brought a little something for dessert."],
+        ["Aunt", "Ah, não precisava! Já comeu? Senta aí.", "Oh, you didn't have to! Have you eaten? Sit down."],
+        ["You", "Ainda não. Que cheiro bom!", "Not yet. It smells so good!"],
+        ["Aunt", "Fiz feijoada. Come bastante, tá?", "I made feijoada. Eat plenty, OK?"],
+        ["You", "Pode deixar!", "Will do!"],
+      ],
+    },
+  ],
+});
