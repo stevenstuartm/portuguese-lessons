@@ -152,8 +152,8 @@
   }
   const gradeBar = `
           <div class="grade">
-            <button type="button" data-grade="known">Got it <kbd>G</kbd></button>
-            <button type="button" data-grade="learning">Still learning <kbd>L</kbd></button>
+            <button type="button" data-grade="known">Got it</button>
+            <button type="button" data-grade="learning">Still learning</button>
           </div>`;
   // a revealable row: concept examples, sound words, pattern words
   const rowItem = (cls, w) => `

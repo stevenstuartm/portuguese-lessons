@@ -216,7 +216,6 @@ body:is(.test-pt, .test-en) .card.revealed .grade { display: flex; gap: 8px; mar
 }
 .grade [data-grade="known"]:hover { background: var(--green); border-color: var(--green); color: #fff; }
 .grade [data-grade="learning"]:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
-kbd { font: 600 .68rem var(--sans); padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; opacity: .55; margin-left: 3px; }
 
 /* a card's saved status, pinned to its top edge */
 .card.st-known::before, .card.st-learning::before {
