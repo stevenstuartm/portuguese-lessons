@@ -9,7 +9,7 @@ PT.register({
       points: [
         "Use the ongoing past (the imperfect) for the background: what was going on, how things were. *Tava chovendo, eu tava cansado…*",
         "Use the finished past (the preterite) for the events that move the story forward: *…aí o ônibus quebrou.*",
-        "Both tenses are explained in How Verbs Work.",
+        "Both tenses are explained in [[verb-system]].",
       ],
       examples: [
         { pt: "Eu tava no ônibus quando meu celular tocou.", say: "ehw TAH-vuh noo Õ-nee-boos KWÃ-doo mehw seh-loo-LAR toh-KOH", en: "I was on the bus when my phone rang." },
@@ -32,7 +32,7 @@ PT.register({
     {
       type: "cards",
       title: "Moving the story along",
-      intro: "*aí*, *então* and *de repente* are in Connectors & Fillers.",
+      intro: "*aí*, *então* and *de repente* are in [[connectors]].",
       items: [
         { pt: "Primeiro…", say: "pree-MAY-roo", en: "First…" },
         { pt: "Depois disso…", say: "deh-POYS JEE-soo", en: "After that…" },

@@ -1,7 +1,7 @@
 PT.register({
   id: "small-talk",
   title: "Greetings & Small Talk",
-  intro: "Greeting people, getting to know them, easy topics, and leaving politely. The most basic greetings are in Survival Phrases.",
+  intro: "Greeting people, getting to know them, easy topics, and leaving politely. The most basic greetings are in [[survival]].",
   sections: [
     {
       type: "concept",

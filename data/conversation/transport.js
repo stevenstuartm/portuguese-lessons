@@ -1,7 +1,7 @@
 PT.register({
   id: "transport",
   title: "Transport",
-  intro: "Subway, bus, ride apps, driving and flying. “By bus,” “on foot” and similar are in Prepositions & Place.",
+  intro: "Subway, bus, ride apps, driving and flying. “By bus,” “on foot” and similar are in [[prepositions]].",
   sections: [
     {
       type: "cards",

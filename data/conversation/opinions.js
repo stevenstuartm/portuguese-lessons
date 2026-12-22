@@ -1,7 +1,7 @@
 PT.register({
   id: "opinions",
   title: "Opinions & Discussion",
-  intro: "Giving and asking for opinions, agreeing, disagreeing politely and steering a conversation. Short reactions like *depende* and *tanto faz* are in Connectors & Fillers.",
+  intro: "Giving and asking for opinions, agreeing, disagreeing politely and steering a conversation. Short reactions like *depende* and *tanto faz* are in [[connectors]].",
   sections: [
     {
       type: "concept",
@@ -55,7 +55,7 @@ PT.register({
       type: "cards",
       title: "Disagreeing politely",
       items: [
-        { pt: "Não sei, não.", say: "nãw say nãw", en: "I'm not so sure.", note: "The second *não* softens it (see Negatives & Quantity Words)." },
+        { pt: "Não sei, não.", say: "nãw say nãw", en: "I'm not so sure.", note: "The second *não* softens it (see [[negatives]])." },
         { pt: "Não concordo muito.", say: "nãw kõ-KAWR-doo MŨY-too", en: "I don't really agree." },
         { pt: "Entendo, mas…", say: "ẽ-TẼ-doo mais", en: "I see, but…" },
         { pt: "Depende do ponto de vista.", say: "jee-PẼ-jee doo PÕ-too jee VEES-tuh", en: "It depends how you look at it." },

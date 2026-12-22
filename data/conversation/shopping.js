@@ -1,7 +1,7 @@
 PT.register({
   id: "shopping",
   title: "Shopping & Money",
-  intro: "Asking about prices and sizes, paying, and what shop staff will say. Money words are in Common Nouns; clothing words are in Clothing.",
+  intro: "Asking about prices and sizes, paying, and what shop staff will say. Money words are in [[nouns]]; clothing words are in [[clothing]].",
   sections: [
     {
       type: "cards",

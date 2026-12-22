@@ -1,7 +1,7 @@
 PT.register({
   id: "services",
   title: "Services & Errands",
-  intro: "The bank, the pharmacy, renting an apartment, the hair salon and deliveries. Health words are in Body & Health. Paying in shops is in Shopping & Money.",
+  intro: "The bank, the pharmacy, renting an apartment, the hair salon and deliveries. Health words are in [[body-health]]. Paying in shops is in [[shopping]].",
   sections: [
     {
       type: "concept",

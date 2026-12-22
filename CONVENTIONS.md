@@ -12,7 +12,7 @@ This is the spec every data file follows. If a file breaks a rule here, fix the 
 
 ## Writing rules for notes and examples
 
-1. **Assume nothing.** Topics are read in any order, so every note must make sense on its own. Use a grammar term only if the note explains it in plain words, or names the Foundations topic that does.
+1. **Assume nothing.** Topics are read in any order, so every note must make sense on its own. Use a grammar term only if the note explains it in plain words, or links the topic that does. Every grammar term used anywhere must have an entry in Grammar Words (`data/foundations/grammar-words.js`).
 2. **No timing or sequencing.** Never write "first week", "now that you know…", "later you'll…" or anything similar. Order comes only from where a topic sits in the menu.
 3. **One idea, one or two short sentences.** If a point needs more than that, move it into a `concept` section or drop it.
 4. **An empty field beats a vague one.** Never pad an entry.
@@ -44,7 +44,7 @@ PT.register({
 });
 ```
 
-Text can use `*word*` (shown as Portuguese/emphasis) and `**word**` (bold). Never put HTML in the data.
+Text can use `*word*` (shown as Portuguese/emphasis), `**word**` (bold) and `[[topic-id]]` (a link to another topic, shown with its current title: write *see [[verb-system]]*, never the title itself). Never put HTML in the data.
 
 | type | fields | use for |
 |---|---|---|
@@ -57,8 +57,9 @@ Text can use `*word*` (shown as Portuguese/emphasis) and `**word**` (bold). Neve
 | `dialogue` | `lines: [[speaker, pt, en]]` | short exchanges in conversation topics; speaker "You" is highlighted; no say line (each phrase has a card) |
 | `patterns` | `items: [{ from, to, rule?, words: [{ pt, say, en }], note? }]` | word-building rules (cognates, plurals) |
 | `tip` | `text` | one short side remark |
+| `glossary` | `items: [{ term, pt?, say?, def }]` | grammar terms: English term, Portuguese name, a plain definition ending with *See [[topic-id]].* |
 
-Every section can also have `title` and `intro`.
+Every section can also have `title` and `intro`. A section's address is made from its title (`#verbs/regular-ar-verbs`), so renaming a section breaks links to it.
 
 A learner's *Got it / Still learning* marks are saved by topic `id` + the card's `pt` (for `conjugation`: + section `title` + `inf`). Changing any of these clears that card's mark, so leave them alone when an edit doesn't need it.
 

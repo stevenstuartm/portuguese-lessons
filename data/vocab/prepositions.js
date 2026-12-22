@@ -6,7 +6,7 @@ PT.register({
     {
       type: "cards",
       title: "Core prepositions",
-      intro: "*de*, *em*, *a*, *por* and *para* merge with “the” (*do*, *na*, *pelo*, *pra*): see Articles, Gender & Contractions.",
+      intro: "*de*, *em*, *a*, *por* and *para* merge with “the” (*do*, *na*, *pelo*, *pra*): see [[articles-gender]].",
       items: [
         { pt: "de", say: "jee", en: "of; from; about", ex: ["Sou de São Paulo.", "I'm from São Paulo."] },
         { pt: "em", say: "ẽy", en: "in; on; at", ex: ["Moro em São Paulo.", "I live in São Paulo."] },

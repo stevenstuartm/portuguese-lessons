@@ -48,7 +48,7 @@ PT.register({
         { pt: "Ela está em casa.", say: "EH-luh ees-TAH ẽy KAH-zuh", en: "She's at home.", tag: "where now" },
         { pt: "O café está frio.", say: "oo kah-FEH ees-TAH FREE-oo", en: "The coffee is cold.", tag: "condition" },
         { pt: "Está quente hoje.", say: "ees-TAH KẼ-chee OH-zhee", en: "It's hot today.", tag: "weather" },
-        { pt: "Estou trabalhando.", say: "ees-TOH trah-bah-LYÃ-doo", en: "I'm working.", tag: "right now", note: "*estar* + a verb ending in *-ndo* = doing it right now (see How Verbs Work)." },
+        { pt: "Estou trabalhando.", say: "ees-TOH trah-bah-LYÃ-doo", en: "I'm working.", tag: "right now", note: "*estar* + a verb ending in *-ndo* = doing it right now (see [[verb-system]])." },
         { pt: "Estou com fome.", say: "ees-TOH kõ FÕ-mee", en: "I'm hungry.", tag: "estar com", note: "Literally “I'm with hunger.” Same pattern: *com sede* (thirsty), *com frio* (cold), *com pressa* (in a hurry)." },
       ],
     },

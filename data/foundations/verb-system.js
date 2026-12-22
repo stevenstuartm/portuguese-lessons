@@ -1,7 +1,7 @@
 PT.register({
   id: "verb-system",
   title: "How Verbs Work",
-  intro: "Most verbs follow one of three patterns. Learn the patterns once, and you can use thousands of verbs. Irregular verbs are listed in Common Verbs.",
+  intro: "Most verbs follow one of three patterns. Learn the patterns once, and you can use thousands of verbs. Irregular verbs are listed in [[verbs]].",
   sections: [
     {
       type: "concept",

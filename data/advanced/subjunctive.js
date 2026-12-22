@@ -28,7 +28,7 @@ PT.register({
     {
       type: "conjugation",
       title: "Present subjunctive: regular",
-      intro: "These are the same forms used for polite commands (see How Verbs Work).",
+      intro: "These are the same forms used for polite commands (see [[verb-system]]).",
       verbs: [
         { inf: "falar", say: "fah-LAR", en: "to speak", forms: [["fale", "FAH-lee"], ["fale", "FAH-lee"], ["falemos", "fah-LẼ-moos"], ["falem", "FAH-lẽy"]] },
         { inf: "comer", say: "koh-MAYR", en: "to eat", forms: [["coma", "KÕ-muh"], ["coma", "KÕ-muh"], ["comamos", "koh-MÃ-moos"], ["comam", "KÕ-mãw"]] },

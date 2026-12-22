@@ -1,7 +1,7 @@
 PT.register({
   id: "food",
   title: "Food & Drink",
-  intro: "Meals, everyday foods, fruit and drinks, and tastes. Brazilian dishes and bakery food are in Brazilian Food & Bakeries. Plates and cutlery are in Home & Daily Items.",
+  intro: "Meals, everyday foods, fruit and drinks, and tastes. Brazilian dishes and bakery food are in [[brazilian-food]]. Plates and cutlery are in [[home]].",
   sections: [
     {
       type: "cards",

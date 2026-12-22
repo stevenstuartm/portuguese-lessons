@@ -32,11 +32,38 @@
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   }
-  // *word* = Portuguese/emphasis, **word** = bold
+  const topicById = (id) => PT.manifest.flatMap((g) => g.items).find((it) => it.id === id);
+  // [[topic-id]] = a link to that topic, shown with its current title
+  function xref(id) {
+    const t = topicById(id);
+    return t ? `<a class="xref" href="#${esc(id)}">${esc(t.title)}</a>` : esc(id);
+  }
+  // *word* = Portuguese/emphasis, **word** = bold, [[topic-id]] = link to a topic
   function inline(s) {
     return esc(s)
+      .replace(/\[\[([a-z0-9-]+)\]\]/g, (m, id) => xref(id))
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/\*(.+?)\*/g, '<em class="pt-inline">$1</em>');
+  }
+  // the same text with markup removed, for search and comparison
+  function plain(s) {
+    return String(s == null ? "" : s)
+      .replace(/\[\[([a-z0-9-]+)\]\]/g, (m, id) => (topicById(id) || { title: id }).title)
+      .replace(/\*/g, "");
+  }
+  // lowercase without accents, so "voce" finds "você"
+  const norm = (s) => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const slug = (s) => norm(plain(s)).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  // A section's address within its topic (#verbs/regular-ar-verbs), made from its title so links survive edits elsewhere.
+  function sectionSlugs(cat) {
+    const used = {};
+    return cat.sections.map((s, i) => {
+      const base = (s.title && slug(s.title)) || "part-" + (i + 1);
+      let k = base;
+      for (let n = 2; used[k]; n++) k = base + "-" + n;
+      used[k] = true;
+      return k;
+    });
   }
   // "Say it" line: a syllable in CAPITALS is the stressed one
   function say(s) {
@@ -106,7 +133,7 @@
           </div>`;
   // a revealable row: concept examples, sound words, pattern words
   const rowItem = (cls, w) => `
-            <li class="q" tabindex="0"><span class="${cls}-pt">${esc(w.pt)}</span>${play(w.pt)}<span class="say">${say(w.say)}</span><span class="${cls}-en">${inline(w.en)}</span></li>`;
+            <li class="q" tabindex="0" data-ft="${esc(norm(plain(w.pt)))}"><span class="${cls}-pt">${esc(w.pt)}</span>${play(w.pt)}<span class="say">${say(w.say)}</span><span class="${cls}-en">${inline(w.en)}</span></li>`;
 
   const R = {
     concept: (s) => `
@@ -184,7 +211,7 @@
     dialogue: (s) => `
       <article class="card dialogue">
         <div class="d-head"><button class="play-all" type="button" data-play-all>▶ Play all</button></div>${s.lines.map((l) => `
-        <div class="d-line q${l[0] === "You" ? " d-you" : ""}" tabindex="0" data-speak="${esc(l[1])}">
+        <div class="d-line q${l[0] === "You" ? " d-you" : ""}" tabindex="0" data-speak="${esc(l[1])}" data-ft="${esc(norm(plain(l[1])))}">
           <span class="d-who">${esc(l[0])}</span>
           <div><div class="d-pt">${inline(l[1])}${play(l[1])}</div><div class="d-en">${inline(l[2])}</div></div>
         </div>`).join("")}
@@ -203,13 +230,22 @@
       </div>`,
 
     tip: (s) => `<aside class="tip">${inline(s.text)}</aside>`,
+
+    // grammar terms: English term, its Portuguese name, a plain definition
+    glossary: (s) => `
+      <dl class="glossary">${s.items.map((it) => `
+        <div class="gl-item" data-ft="${esc(norm(plain(it.pt || it.term)))}">
+          <dt><span class="gl-term">${inline(it.term)}</span>${it.pt ? `<span class="gl-pt">${esc(it.pt)}${play(it.pt)}</span><span class="say">${say(it.say)}</span>` : ""}</dt>
+          <dd>${inline(it.def)}</dd>
+        </div>`).join("")}
+      </dl>`,
   };
   const PERSONS = ["eu", "você · ele · ela · a gente", "nós", "vocês · eles · elas"];
 
-  function section(s, i) {
+  function section(s, sid) {
     const body = R[s.type] ? R[s.type](s) : `<p class="error">Unknown section type “${esc(s.type)}”.</p>`;
     return `
-      <section class="sec sec-${esc(s.type)}" id="sec-${i}">
+      <section class="sec sec-${esc(s.type)}" id="s-${esc(sid)}">
         ${s.title ? `<h2>${inline(s.title)}</h2>` : ""}
         ${s.intro ? `<p class="intro">${inline(s.intro)}</p>` : ""}
         ${body}
@@ -244,11 +280,43 @@
     if (!li) return;
     li.classList.add("active");
     li.closest("details").open = true;
-    const titled = cat ? cat.sections.map((s, i) => [s, i]).filter(([s]) => s.title) : [];
+    const slugs = cat ? sectionSlugs(cat) : [];
+    const titled = cat ? cat.sections.map((s, i) => [s, slugs[i]]).filter(([s]) => s.title) : [];
     if (titled.length) {
-      li.insertAdjacentHTML("beforeend", `<ul class="subnav">${titled.map(([s, i]) =>
-        `<li><button type="button" data-jump="sec-${i}">${inline(s.title)}</button></li>`).join("")}</ul>`);
+      li.insertAdjacentHTML("beforeend", `<ul class="subnav">${titled.map(([s, sid]) =>
+        `<li><button type="button" data-jump="${esc(sid)}">${inline(s.title)}</button></li>`).join("")}</ul>`);
     }
+  }
+
+  // After a page renders: go to the item a search result pointed at, or to the section in the address.
+  let pendingFind = null; // { key, ft } set when a search result is clicked
+  function goToTarget(sectionId) {
+    let item = null;
+    if (pendingFind) {
+      const f = pendingFind;
+      pendingFind = null;
+      item = (f.key && $(`#content .card[data-key="${CSS.escape(f.key)}"]`)) || (f.ft && $(`#content [data-ft="${CSS.escape(f.ft)}"]`)) || null;
+    }
+    const sec = sectionId ? document.getElementById("s-" + sectionId) : null;
+    if (item) {
+      item.scrollIntoView({ block: "center" });
+      item.classList.remove("flash");
+      void item.offsetWidth; // restart the animation
+      item.classList.add("flash");
+    } else if (sec) {
+      sec.scrollIntoView({ block: "start" });
+    }
+  }
+
+  // Previous / next topic, in menu order, skipping topics not built yet.
+  function pager(entry) {
+    const built = entries().filter((e) => e.file);
+    const i = built.findIndex((e) => e.id === entry.id);
+    const link = (e, cls, label) => `<a class="${cls}" href="#${esc(e.id)}"><span>${label}</span>${esc(e.title)}</a>`;
+    return `<nav class="pager" aria-label="Topics">
+      ${built[i - 1] ? link(built[i - 1], "pg-prev", "← Previous") : "<span></span>"}
+      ${built[i + 1] ? link(built[i + 1], "pg-next", "Next →") : ""}
+    </nav>`;
   }
 
   // Shared finishing steps after #content is replaced.
@@ -268,8 +336,9 @@
     if (!keepScroll) window.scrollTo(0, 0);
   }
 
-  function renderCategory(cat, entry, keepScroll) {
+  function renderCategory(cat, entry, keepScroll, sectionId) {
     ctx.topic = entry.id;
+    const slugs = sectionSlugs(cat);
     $("#content").innerHTML = `
       <header class="cat-head">
         <p class="eyebrow">${esc(entry.group)}</p>
@@ -277,10 +346,94 @@
         ${cat.intro ? `<p class="lead">${inline(cat.intro)}</p>` : ""}
         <p class="progress" id="progress"></p>
       </header>
-      ${cat.sections.map(section).join("")}`;
+      ${cat.sections.map((s, i) => section(s, slugs[i])).join("")}
+      ${pager(entry)}`;
     setActive(entry.id, cat);
     document.title = `${cat.title} · Português`;
-    afterRender(keepScroll);
+    afterRender(keepScroll || !!sectionId || !!pendingFind);
+    goToTarget(sectionId);
+  }
+
+  // ---------- search ----------
+  // One entry per thing you could look up: cards, verb forms, example rows, words, dialogue lines, glossary terms.
+  let searchIndex = null;
+  async function buildIndex() {
+    if (searchIndex) return searchIndex;
+    const list = entries().filter((e) => e.file);
+    const cats = await Promise.all(list.map((e) => loadTopic(e).catch(() => null)));
+    const idx = [];
+    list.forEach((e, order) => {
+      const cat = cats[order];
+      if (!cat) return;
+      const slugs = sectionSlugs(cat);
+      const add = (s, i, pt, en, extra, key) => {
+        const p = plain(pt), n = plain(en);
+        idx.push({ topic: e.id, topicTitle: cat.title, order, sec: slugs[i], secTitle: s.title ? plain(s.title) : "",
+          pt: p, en: n, key: key || "", npt: norm(p), nen: norm(n), nx: norm((extra || []).join(" ")) });
+      };
+      cat.sections.forEach((s, i) => {
+        if (s.type === "cards") s.items.forEach((it) => add(s, i, it.pt, it.en, [], itemKey(e.id, s, it)));
+        else if (s.type === "verbs") s.items.forEach((it) => add(s, i, it.pt, it.en, (it.forms || []).map((f) => f[1]), itemKey(e.id, s, it)));
+        else if (s.type === "conjugation") s.verbs.forEach((v) => add(s, i, v.inf, v.en, v.forms.map((f) => f[0]), itemKey(e.id, s, v)));
+        else if (s.type === "concept") (s.examples || []).forEach((x) => add(s, i, x.pt, x.en));
+        else if (s.type === "sounds" || s.type === "patterns") s.items.forEach((it) => (it.words || []).forEach((w) => add(s, i, w.pt, w.en)));
+        else if (s.type === "dialogue") s.lines.forEach((l) => add(s, i, l[1], l[2]));
+        else if (s.type === "glossary") s.items.forEach((it) => add(s, i, it.pt || it.term, `${plain(it.term)}: ${plain(it.def)}`));
+      });
+    });
+    return (searchIndex = idx);
+  }
+
+  // Lower is better: Portuguese matches first, then other verb forms, then English.
+  function score(r, q, wordStart) {
+    if (r.npt === q) return 0;
+    if (r.npt.startsWith(q)) return 1;
+    if (wordStart.test(r.npt)) return 2;
+    if (r.npt.includes(q) || wordStart.test(r.nx)) return 3;
+    if (r.nen === q || wordStart.test(r.nen)) return 4;
+    if (r.nen.includes(q) || r.nx.includes(q)) return 5;
+    return -1;
+  }
+
+  const MAX_RESULTS = 150;
+  async function renderSearch(q, token) {
+    setActive("search", null);
+    const input = $("#search");
+    if (document.activeElement !== input) input.value = q;
+    document.title = "Search · Português";
+    const head = (lead) => `
+      <header class="cat-head">
+        <p class="eyebrow">Search</p>
+        <h1>${q.trim() ? `“${esc(q.trim())}”` : "Search"}</h1>
+        <p class="lead">${lead}</p>
+      </header>`;
+    const nq = norm(q.trim());
+    if (nq.length < 2) {
+      $("#content").innerHTML = head("Type at least two letters, in Portuguese or English. Accents are optional: <em class=\"pt-inline\">voce</em> finds <em class=\"pt-inline\">você</em>.");
+      return;
+    }
+    if (!searchIndex) $("#content").innerHTML = head("Searching…");
+    const idx = await buildIndex();
+    if (token !== routeSeq) return;
+    const wordStart = new RegExp("(^|[^a-z0-9])" + nq.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const hits = idx
+      .map((r) => [score(r, nq, wordStart), r])
+      .filter(([s]) => s >= 0)
+      .sort((a, b) => a[0] - b[0] || a[1].order - b[1].order)
+      .map(([, r]) => r);
+    const topics = entries().filter((e) => e.file && norm(e.title).includes(nq));
+    const shown = hits.slice(0, MAX_RESULTS);
+    const count = hits.length === 0 ? "No matches." : hits.length === 1 ? "1 match." : `${hits.length} matches${hits.length > MAX_RESULTS ? `, showing the first ${MAX_RESULTS}` : ""}.`;
+    $("#content").innerHTML = `
+      ${head(count)}
+      ${topics.length ? `<p class="r-topics">Topics: ${topics.map((t) => xref(t.id)).join(" · ")}</p>` : ""}
+      <ul class="results">${shown.map((r) => `
+        <li><a href="#${esc(r.topic)}/${esc(r.sec)}" data-find="${esc(r.key)}" data-find-text="${esc(r.npt)}">
+          <span class="r-pt">${esc(r.pt)}</span>
+          <span class="r-en">${esc(r.en.length > 160 ? r.en.slice(0, 157) + "…" : r.en)}</span>
+          <span class="r-where">${esc(r.topicTitle)}${r.secTitle ? " › " + esc(r.secTitle) : ""}</span>
+        </a></li>`).join("")}
+      </ul>`;
   }
 
   // Review: every card marked "Still learning", from every topic, grouped by topic.
@@ -358,8 +511,15 @@
     const token = ++routeSeq;
     keepScroll = keepScroll === true;
     const all = entries();
-    const id = decodeURIComponent(location.hash.slice(1)) || (all.find((e) => e.file) || {}).id;
+    // #topic, #topic/section, #review, #search/query
+    let raw = location.hash.slice(1);
+    try { raw = decodeURIComponent(raw); } catch (e) { /* leave it as typed */ }
+    const cut = raw.indexOf("/");
+    const head = cut < 0 ? raw : raw.slice(0, cut);
+    const rest = cut < 0 ? "" : raw.slice(cut + 1);
+    const id = head || (all.find((e) => e.file) || {}).id;
     if (id === "review") return renderReview(token, keepScroll);
+    if (id === "search") return renderSearch(rest, token);
     const entry = all.find((e) => e.id === id);
     setActive(id, null);
     if (!entry) return message("Pick a topic from the menu.");
@@ -367,10 +527,36 @@
     loadTopic(entry).then(
       (cat) => {
         if (token !== routeSeq) return;
-        cat ? renderCategory(cat, entry, keepScroll) : message(`Couldn't read *data/${entry.file}*.`);
+        cat ? renderCategory(cat, entry, keepScroll, rest) : message(`Couldn't read *data/${entry.file}*.`);
       },
       () => { if (token === routeSeq) message(`Missing file: *data/${entry.file}*.`); }
     );
+  }
+
+  // Typing searches as you go. The first keystroke adds a history entry, so Back returns to where you were.
+  function wireSearch() {
+    const input = $("#search");
+    let timer;
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const h = "#search/" + encodeURIComponent(input.value.trim());
+        if (/^#search(\/|$)/.test(location.hash)) history.replaceState(null, "", h);
+        else history.pushState(null, "", h);
+        route();
+      }, 150);
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const first = $("#content .results a");
+        if (first) { e.preventDefault(); first.focus(); }
+      } else if (e.key === "Escape") {
+        input.value = "";
+        input.blur();
+      }
+    });
+    // Start loading every topic as soon as the box is focused, so the first results come quickly.
+    input.addEventListener("focus", () => buildIndex());
   }
 
   // ---------- progress ----------
@@ -473,6 +659,9 @@
 
   document.addEventListener("click", (e) => {
     const t = e.target;
+    const result = t.closest("[data-find]");
+    if (result) pendingFind = { key: result.dataset.find, ft: result.dataset.findText };
+    if (t.closest("a")) return; // links navigate; they never reveal a card
     const playAll = t.closest("[data-play-all]");
     if (playAll) return playDialogue(playAll.closest(".dialogue"));
     const playBtn = t.closest(".play");
@@ -485,7 +674,10 @@
     if (gradeBtn) return grade(gradeBtn.closest(".card"), gradeBtn.dataset.grade);
     if (t.closest("[data-reset]")) return resetPage();
     const jump = t.closest("[data-jump]");
-    if (jump) return document.getElementById(jump.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" });
+    if (jump) {
+      history.replaceState(null, "", `#${ctx.topic}/${jump.dataset.jump}`);
+      return document.getElementById("s-" + jump.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" });
+    }
     const q = t.closest(".q");
     if (q && testing()) toggleReveal(q);
   });
@@ -493,6 +685,9 @@
   document.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const active = document.activeElement;
+    const typing = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA");
+    if (e.key === "/" && !typing) { e.preventDefault(); $("#search").focus(); $("#search").select(); return; }
+    if (typing) return;
     const q = active && active.classList && active.classList.contains("q") ? active : null;
     if (!q) {
       // Nothing focused yet: → starts at the first card on screen.
@@ -531,6 +726,7 @@
     }
     // Voices load late in some browsers; only explain a missing voice once they've had time to arrive.
     setTimeout(() => document.body.classList.add("voice-checked"), 1500);
+    wireSearch();
     route();
   });
   window.addEventListener("hashchange", () => route());

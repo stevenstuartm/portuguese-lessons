@@ -1,7 +1,7 @@
 PT.register({
   id: "emergencies",
   title: "Problems & Emergencies",
-  intro: "Emergency numbers, getting help, reporting a theft, and everyday things going wrong. Health words are in Body & Health.",
+  intro: "Emergency numbers, getting help, reporting a theft, and everyday things going wrong. Health words are in [[body-health]].",
   sections: [
     {
       type: "table",

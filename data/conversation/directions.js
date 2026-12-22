@@ -1,7 +1,7 @@
 PT.register({
   id: "directions",
   title: "Getting Around the City",
-  intro: "Asking the way, understanding the answer, and the words for city streets. Position words (next to, behind…) are in Prepositions & Place.",
+  intro: "Asking the way, understanding the answer, and the words for city streets. Position words (next to, behind…) are in [[prepositions]].",
   sections: [
     {
       type: "cards",

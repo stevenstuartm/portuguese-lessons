@@ -1,7 +1,7 @@
 PT.register({
   id: "weather",
   title: "Weather",
-  intro: "Talking about the weather uses *estar* (or the short *tá*) for how it is right now. Seasons are in Time, Days & Dates.",
+  intro: "Talking about the weather uses *estar* (or the short *tá*) for how it is right now. Seasons are in [[time-dates]].",
   sections: [
     {
       type: "cards",

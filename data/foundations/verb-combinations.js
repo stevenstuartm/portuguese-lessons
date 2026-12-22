@@ -7,7 +7,7 @@ PT.register({
       type: "concept",
       title: "How it works",
       points: [
-        "The first verb changes to show who and when. The second stays in its basic form, ending in *-ar*, *-er* or *-ir* (see How Verbs Work).",
+        "The first verb changes to show who and when. The second stays in its basic form, ending in *-ar*, *-er* or *-ir* (see [[verb-system]]).",
         "Some patterns need a small linking word between the verbs, such as *de* or *a*. It always comes with the first verb, so learn them together: *parar de*, *começar a*.",
       ],
       examples: [
@@ -41,7 +41,7 @@ PT.register({
         { pt: "parar de + verb", say: "pah-RAR jee", en: "to stop doing", ex: ["Parei de fumar.", "I quit smoking."] },
         { pt: "acabar de + verb", say: "ah-kah-BAR jee", en: "to have just done", ex: ["Acabei de chegar.", "I just got here."] },
         { pt: "voltar a + verb", say: "vow-TAR ah", en: "to do again", ex: ["Voltou a chover.", "It started raining again."] },
-        { pt: "continuar + -ndo", say: "kõ-chee-noo-AR", en: "to keep on doing; to still be doing", ex: ["Continua chovendo.", "It's still raining."], note: "The second verb takes the *-ndo* ending (see How Verbs Work)." },
+        { pt: "continuar + -ndo", say: "kõ-chee-noo-AR", en: "to keep on doing; to still be doing", ex: ["Continua chovendo.", "It's still raining."], note: "The second verb takes the *-ndo* ending (see [[verb-system]])." },
         { pt: "tentar + verb", say: "tẽ-TAR", en: "to try to", ex: ["Vou tentar dormir.", "I'm going to try to sleep."] },
         { pt: "aprender a + verb", say: "ah-prẽ-DAYR ah", en: "to learn to", ex: ["Quero aprender a nadar.", "I want to learn to swim."] },
         { pt: "esquecer de + verb", say: "ees-keh-SAYR jee", en: "to forget to", ex: ["Esqueci de ligar.", "I forgot to call."] },
@@ -61,7 +61,7 @@ PT.register({
     },
     {
       type: "tip",
-      text: "For “going to” (*vou comer*) and “right now” (*estou comendo*), see How Verbs Work.",
+      text: "For “going to” (*vou comer*) and “right now” (*estou comendo*), see [[verb-system]].",
     },
   ],
 });

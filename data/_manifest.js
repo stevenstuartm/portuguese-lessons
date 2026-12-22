@@ -13,6 +13,7 @@ PT.manifest = [
       { id: "questions", title: "Question Words", file: "foundations/questions.js" },
       { id: "negatives", title: "Negatives & Quantity Words", file: "foundations/negatives.js" },
       { id: "cognates", title: "Cognate Patterns", file: "foundations/cognates.js" },
+      { id: "grammar-words", title: "Grammar Words", file: "foundations/grammar-words.js" },
     ],
   },
   {

@@ -1,7 +1,7 @@
 PT.register({
   id: "more-tenses",
   title: "Remaining Tenses",
-  intro: "“Would,” the formal future, “have been doing,” “had done,” and other common verb patterns beyond the core tenses in How Verbs Work.",
+  intro: "“Would,” the formal future, “have been doing,” “had done,” and other common verb patterns beyond the core tenses in [[verb-system]].",
   sections: [
     {
       type: "conjugation",
@@ -36,7 +36,7 @@ PT.register({
       title: "The “done” form (past participle)",
       points: [
         "Regular: *-ar* → **-ado**, *-er* and *-ir* → **-ido**: *falado*, *comido*, *partido* (left).",
-        "Irregular ones (*feito*, *dito*, *visto*, *aberto*, *escrito*…) are listed in Common Verbs.",
+        "Irregular ones (*feito*, *dito*, *visto*, *aberto*, *escrito*…) are listed in [[verbs]].",
         "Used as a describing word, it matches the noun: *a porta fechada* (the closed door).",
       ],
     },
@@ -69,7 +69,7 @@ PT.register({
     },
     {
       type: "tip",
-      text: "Everyday two-verb patterns such as *estava* + *-ndo* (was doing), *ia* + verb (was going to) and *acabar de* (have just) are in Foundations: Verb + Verb.",
+      text: "Everyday two-verb patterns such as *estava* + *-ndo* (was doing), *ia* + verb (was going to) and *acabar de* (have just) are in [[verb-combinations]].",
     },
     {
       type: "cards",

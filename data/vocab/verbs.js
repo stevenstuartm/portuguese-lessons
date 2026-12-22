@@ -1,13 +1,13 @@
 PT.register({
   id: "verbs",
   title: "Common Verbs",
-  intro: "The most useful verbs. Regular verbs follow the patterns in How Verbs Work. Irregular verbs show only the forms that break the pattern; all their other forms are regular.",
+  intro: "The most useful verbs. Regular verbs follow the patterns in [[verb-system]]. Irregular verbs show only the forms that break the pattern; all their other forms are regular.",
   sections: [
     {
       type: "verbs",
       title: "Essential irregular verbs",
       items: [
-        { pt: "ser", say: "sayr", en: "to be (what it is)", forms: [["I am", "sou", "soh"], ["he / she is", "é", "eh"], ["they are", "são", "sãw"], ["I was (finished)", "fui", "fooy"], ["he / she was (finished)", "foi", "foy"], ["I / he / she was; used to be", "era", "EH-ruh"]], note: "See To Be: ser, estar, ficar." },
+        { pt: "ser", say: "sayr", en: "to be (what it is)", forms: [["I am", "sou", "soh"], ["he / she is", "é", "eh"], ["they are", "são", "sãw"], ["I was (finished)", "fui", "fooy"], ["he / she was (finished)", "foi", "foy"], ["I / he / she was; used to be", "era", "EH-ruh"]], note: "See [[ser-estar-ficar]]." },
         { pt: "estar", say: "ees-TAR", en: "to be (how / where now)", forms: [["I am", "estou", "ees-TOH"], ["he / she is", "está", "ees-TAH"], ["I was", "estive", "ees-CHEE-vee"], ["he / she was", "esteve", "ees-TAY-vee"]] },
         { pt: "ter", say: "tayr", en: "to have", forms: [["I have", "tenho", "TẼ-nyoo"], ["he / she has", "tem", "tẽy"], ["I had (finished)", "tive", "CHEE-vee"], ["he / she had (finished)", "teve", "TAY-vee"], ["I / he / she had; used to have", "tinha", "CHEE-nyuh"]], ex: ["Tenho que ir.", "I have to go."], note: "*Tem* also means “there is / there are.” *ter que* + verb = to have to." },
         { pt: "ir", say: "eer", en: "to go", forms: [["I go", "vou", "voh"], ["he / she goes", "vai", "vai"], ["we go", "vamos", "VÃ-moos"], ["they go", "vão", "vãw"], ["I went", "fui", "fooy"], ["he / she went", "foi", "foy"]], note: "The past forms are the same as for *ser*. Context tells you which." },

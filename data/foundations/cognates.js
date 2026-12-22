@@ -87,7 +87,7 @@ PT.register({
     {
       type: "patterns",
       title: "Verbs",
-      intro: "These all become regular *-ar* verbs (see How Verbs Work).",
+      intro: "These all become regular *-ar* verbs (see [[verb-system]]).",
       items: [
         { from: "-ize", to: "-izar", words: [
           { pt: "organizar", say: "or-gah-nee-ZAR", en: "to organize" },
@@ -108,7 +108,7 @@ PT.register({
     {
       type: "cards",
       title: "False friends",
-      intro: "Words that look like English but mean something else. More are in False Friends.",
+      intro: "Words that look like English but mean something else. More are in [[false-friends]].",
       items: [
         { pt: "puxar", say: "poo-SHAR", en: "to pull", note: "Not “push.” Push is *empurrar*. You'll see both on doors." },
         { pt: "os parentes", say: "oos pah-RẼ-chees", en: "relatives", note: "Not “parents.” Parents are *os pais*." },

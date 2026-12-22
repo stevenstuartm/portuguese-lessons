@@ -9,8 +9,8 @@ PT.register({
       items: [
         { pt: "eu", say: "ehw", en: "I" },
         { pt: "você", say: "voh-SAY", en: "you (one person)", note: "The everyday “you.” In fast speech it often shrinks to *cê*." },
-        { pt: "ele", say: "AY-lee", en: "he; it", note: "Also “it” for things that are masculine (see Articles & Gender)." },
-        { pt: "ela", say: "EH-luh", en: "she; it", note: "Also “it” for things that are feminine (see Articles & Gender)." },
+        { pt: "ele", say: "AY-lee", en: "he; it", note: "Also “it” for things that are masculine (see [[articles-gender]])." },
+        { pt: "ela", say: "EH-luh", en: "she; it", note: "Also “it” for things that are feminine (see [[articles-gender]])." },
         { pt: "a gente", say: "uh ZHẼ-chee", en: "we", ex: ["A gente fala inglês.", "We speak English."], note: "The most common spoken “we.” Its verb form is the same as for *ele*." },
         { pt: "nós", say: "naws", en: "we", ex: ["Nós falamos inglês.", "We speak English."], note: "Also “we,” more common in writing. It has its own verb form." },
         { pt: "vocês", say: "voh-SAYS", en: "you (more than one)" },

@@ -21,6 +21,14 @@ Options in the toolbar:
 
 Keyboard: **Space** or **Enter** reveals, **G** = got it, **L** = still learning, **arrow keys** move, **P** plays. Press **→** to start from the first card on screen.
 
+Finding things:
+
+- **Search** (press **/**) looks through Portuguese, English and notes in every topic. Click a result to jump to that card.
+- **Links** in notes and tips go to the topic they mention. **Previous / Next** at the bottom of each topic follows the menu order.
+- **Section addresses:** clicking a section in the sub-menu puts its address in the URL (`#topic/section`), so you can bookmark or share a spot.
+- **Grammar Words** (in Foundations) explains every grammar term the lessons use.
+- **Print** a topic to get a clean sheet with all the answers showing.
+
 ## Organization
 
 Topics are grouped by kind, and ordered by importance within each group. Learn them in any order.

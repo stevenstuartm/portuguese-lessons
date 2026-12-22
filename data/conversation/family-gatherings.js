@@ -1,7 +1,7 @@
 PT.register({
   id: "family-gatherings",
   title: "Family Gatherings",
-  intro: "Arriving, eating, talking and leaving at a family meal, plus birthdays and holidays. Family words are in Family & People.",
+  intro: "Arriving, eating, talking and leaving at a family meal, plus birthdays and holidays. Family words are in [[family]].",
   sections: [
     {
       type: "concept",

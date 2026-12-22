@@ -23,7 +23,7 @@ PT.register({
       type: "cards",
       title: "Extended family",
       items: [
-        { pt: "o avô / a avó", say: "oo ah-VOH / uh ah-VAW", en: "grandfather / grandmother", note: "Only the vowel sound differs (see Sounds)." },
+        { pt: "o avô / a avó", say: "oo ah-VOH / uh ah-VAW", en: "grandfather / grandmother", note: "Only the vowel sound differs (see [[sounds]])." },
         { pt: "os avós", say: "oos ah-VAWS", en: "grandparents" },
         { pt: "o neto / a neta", say: "oo NEH-too / uh NEH-tuh", en: "grandson / granddaughter" },
         { pt: "o tio / a tia", say: "oo CHEE-oo / uh CHEE-uh", en: "uncle / aunt", note: "Children call any adult woman *tia*, including teachers." },
@@ -55,7 +55,7 @@ PT.register({
       items: [
         { pt: "a pessoa", say: "uh peh-SOH-uh", en: "person", note: "Always feminine, even for a man." },
         { pt: "as pessoas", say: "uhs peh-SOH-uhs", en: "people" },
-        { pt: "a gente", say: "uh ZHẼ-chee", en: "people; we", note: "Most often means “we” (see Pronouns)." },
+        { pt: "a gente", say: "uh ZHẼ-chee", en: "people; we", note: "Most often means “we” (see [[pronouns]])." },
         { pt: "o homem", say: "oo AW-mẽy", en: "man" },
         { pt: "a mulher", say: "uh moo-LYEHR", en: "woman" },
         { pt: "o menino / a menina", say: "oo meh-NEE-noo / uh meh-NEE-nuh", en: "boy / girl" },

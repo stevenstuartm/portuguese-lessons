@@ -1,7 +1,7 @@
 PT.register({
   id: "false-friends",
   title: "False Friends",
-  intro: "Words that look like English but mean something else. The twelve most common (*puxar*, *parentes*, *assistir*…) are in Cognate Patterns; these are the rest worth knowing.",
+  intro: "Words that look like English but mean something else. The twelve most common (*puxar*, *parentes*, *assistir*…) are in [[cognates]]; these are the rest worth knowing.",
   sections: [
     {
       type: "cards",

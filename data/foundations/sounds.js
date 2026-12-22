@@ -340,7 +340,7 @@ PT.register({
         { pt: "peraí · pera", say: "peh-rah-EE · PEH-ruh", en: "hold on (*espera aí*)", ex: ["Peraí, já volto.", "Hold on, I'll be right back."] },
         { pt: "brigado / brigada", say: "bree-GAH-doo / bree-GAH-duh", en: "thanks (*obrigado / obrigada*)", note: "Men say *brigado*. Women say *brigada*." },
         { pt: "vamo", say: "VÃ-moo", en: "let's (*vamos*)", ex: ["Vamo lá!", "Let's go! / Come on!"] },
-        { pt: "num", say: "nũ", en: "not (*não*, before a verb)", ex: ["Num sei.", "I dunno."], note: "Also *em + um* (in a): see Articles, Gender & Contractions." },
+        { pt: "num", say: "nũ", en: "not (*não*, before a verb)", ex: ["Num sei.", "I dunno."], note: "Also *em + um* (in a): see [[articles-gender]]." },
       ],
     },
     {

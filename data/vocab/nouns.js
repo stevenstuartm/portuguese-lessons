@@ -15,7 +15,7 @@ PT.register({
         { pt: "o lado", say: "oo LAH-doo", en: "side" },
         { pt: "o lugar", say: "oo loo-GAR", en: "place; seat" },
         { pt: "o jeito", say: "oo ZHAY-too", en: "way; manner", ex: ["Não tem jeito.", "There's no way. / Nothing can be done."] },
-        { pt: "o tipo", say: "oo CHEE-poo", en: "type; kind", note: "Also a filler meaning “like” (see Connectors & Fillers)." },
+        { pt: "o tipo", say: "oo CHEE-poo", en: "type; kind", note: "Also a filler meaning “like” (see [[connectors]])." },
         { pt: "a ideia", say: "uh ee-DAY-uh", en: "idea" },
         { pt: "a pergunta", say: "uh pehr-GŨ-tuh", en: "question" },
         { pt: "a resposta", say: "uh hes-PAWS-tuh", en: "answer" },
@@ -403,7 +403,7 @@ PT.register({
     {
       type: "cards",
       title: "Feelings and ideas",
-      intro: "Nouns for feelings. For saying how you feel, see Feelings.",
+      intro: "Nouns for feelings. For saying how you feel, see [[emotions]].",
       items: [
         { pt: "o amor", say: "oo ah-MOHR", en: "love", note: "Also a term of affection: *Oi, amor!*" },
         { pt: "a amizade", say: "uh ah-mee-ZAH-jee", en: "friendship" },

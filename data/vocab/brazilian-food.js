@@ -1,7 +1,7 @@
 PT.register({
   id: "brazilian-food",
   title: "Brazilian Food & Bakeries",
-  intro: "Dishes, snacks and sweets you'll meet in São Paulo, and how to order at a *padaria* (bakery-café). Everyday foods are in Food & Drink.",
+  intro: "Dishes, snacks and sweets you'll meet in São Paulo, and how to order at a *padaria* (bakery-café). Everyday foods are in [[food]].",
   sections: [
     {
       type: "cards",

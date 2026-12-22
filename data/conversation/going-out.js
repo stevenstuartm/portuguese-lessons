@@ -1,7 +1,7 @@
 PT.register({
   id: "going-out",
   title: "Going Out & Celebrations",
-  intro: "Bars, football, Carnaval and the June festivals. Nightlife slang like *balada* and *rolê* is in Everyday Slang. Ordering food is in Restaurants & Cafés.",
+  intro: "Bars, football, Carnaval and the June festivals. Nightlife slang like *balada* and *rolê* is in [[slang]]. Ordering food is in [[restaurant]].",
   sections: [
     {
       type: "cards",

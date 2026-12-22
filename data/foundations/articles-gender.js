@@ -176,7 +176,7 @@ PT.register({
         { pt: "ao / à", say: "ow / ah", en: "to the", ex: ["Vou ao mercado.", "I'm going to the market."], note: "More common in writing. In speech: *pro / pra*." },
         { pt: "pelo / pela", say: "PAY-loo / PAY-luh", en: "through the; by the; for the", ex: ["Obrigado pela ajuda.", "Thanks for the help."] },
         { pt: "num / numa", say: "nũ / NŨ-muh", en: "in a; at a", ex: ["Moro num apartamento.", "I live in an apartment."], note: "*em* + *um / uma*." },
-        { pt: "dele / dela", say: "DAY-lee / DEH-luh", en: "his / her", note: "*de* + *ele / ela*, literally “of him / of her” (see Pronouns)." },
+        { pt: "dele / dela", say: "DAY-lee / DEH-luh", en: "his / her", note: "*de* + *ele / ela*, literally “of him / of her” (see [[pronouns]])." },
         { pt: "nesse / nessa", say: "NAY-see / NEH-suh", en: "in this; in that", ex: ["Nesse dia, eu não trabalho.", "On that day, I don't work."], note: "*em* + *esse / essa*. With *de*: *desse / dessa*." },
       ],
     },

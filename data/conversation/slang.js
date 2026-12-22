@@ -1,7 +1,7 @@
 PT.register({
   id: "slang",
   title: "Everyday Slang",
-  intro: "Casual words you'll hear from friends and younger relatives, with a São Paulo focus. The most common fillers (*né*, *tipo*, *meu*, *mano*) are in Connectors & Fillers.",
+  intro: "Casual words you'll hear from friends and younger relatives, with a São Paulo focus. The most common fillers (*né*, *tipo*, *meu*, *mano*) are in [[connectors]].",
   sections: [
     {
       type: "tip",
