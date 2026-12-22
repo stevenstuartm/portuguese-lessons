@@ -24,6 +24,11 @@ PT.register({
         { pt: "dourado", say: "doh-RAH-doo", en: "gold" },
         { pt: "prateado", say: "prah-chee-AH-doo", en: "silver" },
         { pt: "colorido", say: "koh-loh-REE-doo", en: "colorful" },
+        { pt: "cor-de-rosa", say: "KOHR jee HAW-zuh", en: "pink", note: "Same as *rosa*. Never changes." },
+        { pt: "lilás", say: "lee-LAHS", en: "lilac; light purple", note: "Never changes." },
+        { pt: "vinho", say: "VEE-nyoo", en: "burgundy; wine red", note: "Never changes: *uma blusa vinho*." },
+        { pt: "creme", say: "KREH-mee", en: "cream; off-white", note: "Never changes." },
+        { pt: "azul-marinho", say: "ah-ZOOW mah-REE-nyoo", en: "navy blue", note: "Never changes." },
       ],
     },
     {
@@ -32,6 +37,32 @@ PT.register({
       items: [
         { pt: "claro", say: "KLAH-roo", en: "light", ex: ["azul-claro", "light blue"] },
         { pt: "escuro", say: "ees-KOO-roo", en: "dark", ex: ["verde-escuro", "dark green"] },
+        { pt: "forte · clarinho", say: "FAWR-chee · klah-REE-nyoo", en: "bright; strong · pale", ex: ["um rosa forte", "a bright pink"] },
+        { pt: "brilhante · fosco", say: "bree-LYÃ-chee · FOHS-koo", en: "shiny · matte" },
+        { pt: "transparente", say: "trãs-pah-RẼ-chee", en: "clear; see-through" },
+      ],
+    },
+    {
+      type: "cards",
+      title: "Patterns",
+      items: [
+        { pt: "liso", say: "LEE-zoo", en: "plain; solid color", note: "For hair, it means straight." },
+        { pt: "listrado", say: "lees-TRAH-doo", en: "striped" },
+        { pt: "xadrez", say: "shah-DRAYS", en: "checked; plaid", note: "Never changes. Also the game of chess." },
+        { pt: "estampado", say: "ees-tã-PAH-doo", en: "printed; patterned" },
+        { pt: "de bolinhas", say: "jee boh-LEE-nyuhs", en: "polka-dot", ex: ["um vestido de bolinhas", "a polka-dot dress"] },
+      ],
+    },
+    {
+      type: "cards",
+      title: "Talking about color",
+      items: [
+        { pt: "De que cor é?", say: "jee kee kohr eh", en: "What color is it?" },
+        { pt: "Combina com…", say: "kõ-BEE-nuh kõ", en: "It goes with…", ex: ["Essa camisa combina com a calça.", "This shirt goes with the pants."] },
+        { pt: "Essa cor fica bem em você.", say: "EH-suh kohr FEE-kuh bẽy ẽy voh-SAY", en: "That color looks good on you." },
+        { pt: "ficar vermelho", say: "fee-KAR vehr-MAY-lyoo", en: "to blush", ex: ["Ela ficou vermelha.", "She blushed."] },
+        { pt: "amarelar", say: "ah-mah-reh-LAR", en: "to chicken out", tag: "casual", note: "Literally “to turn yellow.”" },
+        { pt: "passar em branco", say: "pah-SAR ẽy BRÃ-koo", en: "to go by unnoticed; to draw a blank", ex: ["O aniversário dele passou em branco.", "His birthday went by unnoticed."] },
       ],
     },
     {

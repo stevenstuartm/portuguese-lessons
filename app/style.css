@@ -35,6 +35,15 @@ body {
   background: #fbfaf6;
 }
 .brand { display: block; font: 600 1.45rem var(--serif); color: var(--ink); text-decoration: none; margin: 0 6px 22px; }
+.review-link {
+  display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; padding: 8px 12px;
+  border-radius: 9px; background: var(--panel); border: 1px solid var(--line);
+  font-weight: 650; font-size: .95rem; color: var(--ink); text-decoration: none;
+}
+.review-link:hover { border-color: var(--green); }
+.review-link.active { background: var(--green); border-color: var(--green); color: #fff; }
+.review-link .count { min-width: 22px; padding: 0 7px; border-radius: 999px; background: var(--gold); color: #fff; font-size: .78rem; text-align: center; }
+.review-link .count:empty { display: none; }
 .brand span { display: block; font: 500 .8rem var(--sans); color: var(--green); letter-spacing: .08em; text-transform: uppercase; }
 /* menu: group (collapsible) → topic → sections of the open topic */
 .menu, .menu ul { list-style: none; margin: 0; padding: 0; }
@@ -82,6 +91,14 @@ main { min-width: 0; padding: 0 40px 80px; }
 .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
 .seg button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; font: inherit; font-size: .88rem; color: var(--soft); cursor: pointer; }
 .seg button.on { background: var(--ink); color: #fff; }
+.opts { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.opts button {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+  padding: 5px 12px; font: inherit; font-size: .82rem; color: var(--soft); cursor: pointer;
+}
+.opts button.on { background: var(--green-tint); border-color: var(--green); color: var(--green); font-weight: 600; }
+.voice-note { display: none; flex-basis: 100%; margin: 0; padding: 7px 12px; border-radius: 8px; background: var(--gold-tint); color: #4d4426; font-size: .86rem; }
+body.no-voice.voice-checked .voice-note { display: block; }
 
 /* ---------- category header ---------- */
 .cat-head { padding: 34px 0 8px; }
@@ -173,13 +190,54 @@ body.no-voice .play { display: none; }
 /* pattern cards */
 .pattern .spell.to { color: var(--green); }
 
-/* self-test hiding */
-body.test-pt .card:not(.revealed) :is(.pt, .say, .ex-pt, .f-pt, .d-pt),
-body.test-en .card:not(.revealed) :is(.en, .ex-en, .note, .vf-en, .d-en) {
+/* ---------- self-test ----------
+   A .q is one thing to recall: a card, an example row, a sound/pattern word, or a dialogue line. */
+body.test-pt .card.q:not(.revealed) :is(.pt, .say, .ex-pt, .f-pt),
+body.test-en .card.q:not(.revealed) :is(.en, .ex-en, .note, .vf-en),
+body.test-pt li.q:not(.revealed) :is(.e-pt, .w-pt, .say),
+body.test-en li.q:not(.revealed) :is(.e-en, .w-en),
+body.test-pt .d-you:not(.revealed) .d-pt,
+body.test-en .d-line:not(.revealed) .d-en {
   filter: blur(7px); user-select: none;
 }
-body.test-pt .card, body.test-en .card { cursor: pointer; }
-body.test-pt .card:not(.revealed), body.test-en .card:not(.revealed) { border-top-color: var(--gold); }
+body:is(.test-pt, .test-en) .q { cursor: pointer; }
+body.test-pt .d-line:not(.d-you) { cursor: default; }
+body:is(.test-pt, .test-en) .card.q:not(.revealed) { border-top-color: var(--gold); }
+body:is(.test-pt, .test-en) li.q { border-radius: 6px; }
+body:is(.test-pt, .test-en) li.q:hover { background: var(--gold-tint); }
+.q:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Got it / Still learning: shown on a revealed card while testing */
+.grade { display: none; }
+body:is(.test-pt, .test-en) .card.revealed .grade { display: flex; gap: 8px; margin-top: 12px; }
+.grade button {
+  flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+  padding: 6px 10px; font: inherit; font-size: .86rem; cursor: pointer; color: var(--ink);
+}
+.grade [data-grade="known"]:hover { background: var(--green); border-color: var(--green); color: #fff; }
+.grade [data-grade="learning"]:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+kbd { font: 600 .68rem var(--sans); padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; opacity: .55; margin-left: 3px; }
+
+/* a card's saved status, pinned to its top edge */
+.card.st-known::before, .card.st-learning::before {
+  position: absolute; top: -10px; left: 14px; padding: 1px 8px; border-radius: 999px;
+  font-size: .64rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff;
+}
+.card.st-known::before { content: "✓ Known"; background: var(--green); }
+.card.st-learning::before { content: "Learning"; background: var(--gold); }
+body.skip-known:is(.test-pt, .test-en) .card.st-known { display: none; }
+
+/* progress line under a page title */
+.progress { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; font-size: .88rem; color: var(--soft); }
+.progress:empty { display: none; }
+.progress .bar { display: inline-flex; width: 160px; height: 7px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.b-known { background: var(--green); }
+.b-learning { background: var(--gold); }
+.link { border: 0; background: none; padding: 0; font: inherit; color: var(--faint); text-decoration: underline; cursor: pointer; }
+.link:hover { color: var(--ink); }
+.review-from { margin: 18px 0 8px; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.review-topic { color: inherit; text-decoration: none; }
+.review-topic:hover { color: var(--green); }
 
 /* ---------- sounds ---------- */
 .sounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
@@ -226,3 +284,12 @@ td:first-child { font-weight: 600; }
 .d-you .d-who { color: var(--green); }
 .d-pt { font-weight: 600; }
 .d-en { color: var(--soft); font-size: .93rem; }
+.d-head { display: flex; justify-content: flex-end; padding: 4px 0 6px; }
+.play-all {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px;
+  font: inherit; font-size: .8rem; color: var(--green); cursor: pointer;
+}
+.play-all:hover { background: var(--green); border-color: var(--green); color: #fff; }
+body.no-voice .play-all { display: none; }
+.d-line.speaking { background: var(--green-tint); margin: 0 -18px; padding-left: 18px; padding-right: 18px; }
+.d-head + .d-line { border-top: 0; }

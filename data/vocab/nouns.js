@@ -63,7 +63,7 @@ PT.register({
         { pt: "a praça", say: "uh PRAH-suh", en: "square; plaza" },
         { pt: "a esquina", say: "uh ees-KEE-nuh", en: "street corner" },
         { pt: "o prédio", say: "oo PREH-jyoo", en: "building" },
-        { pt: "o condomínio", say: "oo kõ-doh-MEE-nyoo", en: "apartment complex", note: "Gated complexes with a doorman are common in São Paulo." },
+        { pt: "o condomínio", say: "oo kõ-doh-MEE-nyoo", en: "apartment complex; building fee", note: "Gated complexes with a doorman are common in São Paulo. It also means the monthly building fee, paid on top of rent." },
         { pt: "a loja", say: "uh LAW-zhuh", en: "store" },
         { pt: "o mercado", say: "oo mehr-KAH-doo", en: "market; grocery store" },
         { pt: "o supermercado", say: "oo soo-pehr-mehr-KAH-doo", en: "supermarket" },

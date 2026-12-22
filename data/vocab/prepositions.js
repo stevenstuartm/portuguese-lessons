@@ -25,6 +25,24 @@ PT.register({
       ],
     },
     {
+      type: "concept",
+      title: "por or para?",
+      text: ["Both can mean “for,” but they point in different directions."],
+      points: [
+        "**para (pra): the goal.** Who it's for, where you're headed, what it's for, a deadline.",
+        "**por: the cause, the route, the exchange.** Why, through where, in return for what, how often.",
+      ],
+      examples: [
+        { pt: "Isso é pra você.", say: "EE-soo eh prah voh-SAY", en: "This is for you. (who: para)" },
+        { pt: "Vou pra casa.", say: "voh prah KAH-zuh", en: "I'm going home. (where to: para)" },
+        { pt: "Preciso disso pra amanhã.", say: "preh-SEE-zoo JEE-soo prah ah-mah-NYÃ", en: "I need this by tomorrow. (deadline: para)" },
+        { pt: "Obrigado por tudo.", say: "oh-bree-GAH-doo poor TOO-doo", en: "Thanks for everything. (why: por)" },
+        { pt: "Passei pelo centro.", say: "pah-SAY PAY-loo SẼ-troo", en: "I went through downtown. (route: por)" },
+        { pt: "Paguei vinte reais por isso.", say: "pah-GAY VĨ-chee heh-AIS poor EE-soo", en: "I paid twenty reais for this. (exchange: por)" },
+        { pt: "Duas vezes por semana.", say: "DOO-uhs VAY-zees poor seh-MÃ-nuh", en: "Twice a week. (how often: por)" },
+      ],
+    },
+    {
       type: "cards",
       title: "Position",
       intro: "Most of these end in *de*, which merges with “the”: *em cima da mesa* (on top of the table).",

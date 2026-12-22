@@ -9,6 +9,7 @@
 <body>
   <aside class="sidebar">
     <a class="brand" href="#">Português <span>do Brasil</span></a>
+    <a class="review-link" href="#review">Review <span id="review-count" class="count"></span></a>
     <nav id="nav"></nav>
   </aside>
 
@@ -20,7 +21,14 @@
         <button type="button" data-mode="test-pt">Hide Portuguese</button>
         <button type="button" data-mode="test-en">Hide English</button>
       </div>
-      <span class="toolbar-hint">In a hide mode, click a card to reveal it.</span>
+      <div class="opts" role="group" aria-label="Options">
+        <button type="button" data-opt="shuffle" aria-pressed="false" title="Mix up the order of the cards on each page">Shuffle</button>
+        <button type="button" data-opt="skipKnown" aria-pressed="false" title="In a hide mode, hide cards marked Got it">Skip known</button>
+        <button type="button" data-opt="slow" aria-pressed="false" title="Play audio more slowly">Slow audio</button>
+        <button type="button" data-opt="autoSpeak" aria-pressed="false" title="In Hide Portuguese, play the Portuguese when you reveal it">Speak on reveal</button>
+      </div>
+      <span class="toolbar-hint" id="hint"></span>
+      <p class="voice-note">No Brazilian voice was found, so the ▶ buttons are hidden. Open this page in Microsoft Edge, or add a Portuguese (Brazil) voice in your system's speech settings.</p>
     </div>
     <div id="content"></div>
   </main>

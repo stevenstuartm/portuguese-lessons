@@ -116,6 +116,44 @@ PT.register({
       text: "In casual speech you'll often hear the plural *-s* only on the first word: *as casa*. You'll understand it. You don't need to copy it.",
     },
     {
+      type: "patterns",
+      title: "Small and big: -inho and -ão",
+      intro: "Brazilians add *-inho* to show something is small, or to sound warmer and softer. *-ão* makes something big or impressive. The word keeps its gender.",
+      items: [
+        { from: "-o / -a", to: "-inho / -inha", rule: "Drop the last vowel and add *-inho* or *-inha*.", words: [
+          { pt: "gato → gatinho", say: "gah-CHEE-nyoo", en: "kitten; little cat" },
+          { pt: "casa → casinha", say: "kah-ZEE-nyuh", en: "little house" },
+          { pt: "pouco → pouquinho", say: "poh-KEE-nyoo", en: "a little bit" },
+        ], note: "Spelling shifts to keep the sound: *pouco* → *pouquinho*." },
+        { from: "other endings", to: "-zinho / -zinha", rule: "Words ending in a stressed vowel, a consonant or a nasal sound add *-zinho* or *-zinha*.", words: [
+          { pt: "café → cafezinho", say: "kah-feh-ZEE-nyoo", en: "small coffee" },
+          { pt: "pão → pãozinho", say: "pãw-ZEE-nyoo", en: "bread roll" },
+          { pt: "mãe → mãezinha", say: "mãy-ZEE-nyuh", en: "mommy (affectionate)" },
+        ] },
+        { from: "-o / -a / -e", to: "-ão", rule: "Big, impressive or a lot.", words: [
+          { pt: "carro → carrão", say: "kah-HÃW", en: "big, fancy car" },
+          { pt: "amigo → amigão", say: "ah-mee-GÃW", en: "great buddy" },
+          { pt: "palavra → palavrão", say: "pah-lah-VRÃW", en: "swear word (literally “big word”)" },
+        ], note: "Feminine words often become masculine with *-ão*. Learn those with the word." },
+      ],
+    },
+    {
+      type: "cards",
+      title: "Everyday -inho words",
+      intro: "Many of these are about tone, not size. They make a request or a reply sound friendlier.",
+      items: [
+        { pt: "um minutinho", say: "ũ mee-noo-CHEE-nyoo", en: "just a minute", ex: ["Só um minutinho!", "Just a sec!"] },
+        { pt: "rapidinho", say: "hah-pee-JEE-nyoo", en: "real quick", ex: ["Volto rapidinho.", "I'll be right back."] },
+        { pt: "um pouquinho", say: "ũ poh-KEE-nyoo", en: "a little bit", ex: ["Falo um pouquinho de português.", "I speak a little Portuguese."] },
+        { pt: "pertinho", say: "pehr-CHEE-nyoo", en: "really close", ex: ["É pertinho daqui.", "It's really close to here."] },
+        { pt: "agorinha", say: "ah-goh-REE-nyuh", en: "just now; in a moment", ex: ["Ele saiu agorinha.", "He just left."] },
+        { pt: "devagarinho", say: "jee-vah-gah-REE-nyoo", en: "nice and slow; gently" },
+        { pt: "cedinho", say: "seh-JEE-nyoo", en: "nice and early", ex: ["Amanhã cedinho.", "First thing tomorrow."] },
+        { pt: "bonitinho", say: "boh-nee-CHEE-nyoo", en: "cute" },
+        { pt: "obrigadinho / obrigadinha", say: "oh-bree-gah-JEE-nyoo / oh-bree-gah-JEE-nyuh", en: "thanks a bunch", tag: "casual", note: "Men say *obrigadinho*. Women say *obrigadinha*." },
+      ],
+    },
+    {
       type: "table",
       title: "Contractions",
       intro: "When *de*, *em*, *a* or *por* comes right before *o / a / os / as*, the two merge into one word. This always happens.",

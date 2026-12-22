@@ -97,7 +97,6 @@ PT.register({
       items: [
         { pt: "au-au", say: "ow-ow", en: "woof" },
         { pt: "miau", say: "mee-OW", en: "meow" },
-        { pt: "o cachorro-quente", say: "oo kah-SHOH-hoo KẼ-chee", en: "hot dog", note: "Literally “hot dog,” just like English." },
         { pt: "Que bicho te mordeu?", say: "kee BEE-shoo chee mor-DEHW", en: "What's gotten into you?", note: "Literally “What animal bit you?”" },
       ],
     },

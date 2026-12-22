@@ -49,6 +49,7 @@ PT.register({
       title: "When you don't understand",
       items: [
         { pt: "Não entendi.", say: "nãw ẽ-tẽ-JEE", en: "I didn't understand." },
+        { pt: "Oi? · Como?", say: "oy · KÕ-moo", en: "Sorry? Pardon?", note: "Said when you didn't catch something. Here *oi?* means “sorry, what?”, not “hi.”" },
         { pt: "Pode repetir?", say: "PAW-jee heh-peh-CHEER", en: "Can you repeat that?" },
         { pt: "Mais devagar, por favor.", say: "mais jee-vah-GAR poor fah-VOHR", en: "Slower, please." },
         { pt: "Como se diz...?", say: "KÕ-moo see jees", en: "How do you say...?", ex: ["Como se diz “fork” em português?", "How do you say “fork” in Portuguese?"] },
@@ -87,7 +88,7 @@ PT.register({
         { pt: "Socorro!", say: "soh-KOH-hoo", en: "Help!" },
         { pt: "Estou perdido. / Estou perdida.", say: "ees-TOH per-JEE-doo / ees-TOH per-JEE-duh", en: "I'm lost.", note: "Men say *perdido*. Women say *perdida*." },
         { pt: "Preciso de um médico.", say: "preh-SEE-zoo jee ũ MEH-jee-koo", en: "I need a doctor." },
-        { pt: "Chame a polícia!", say: "SHÃ-mee uh poh-LEE-see-uh", en: "Call the police!" },
+        { pt: "Chama a polícia!", say: "SHÃ-muh uh poh-LEE-see-uh", en: "Call the police!" },
       ],
     },
   ],

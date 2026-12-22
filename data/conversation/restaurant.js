@@ -34,7 +34,7 @@ PT.register({
         { pt: "Pra beber?", say: "prah beh-BAYR", en: "Anything to drink?" },
         { pt: "Mais alguma coisa?", say: "mais ow-GŨ-muh KOY-zuh", en: "Anything else?" },
         { pt: "Tá tudo certo?", say: "tah TOO-doo SEHR-too", en: "Is everything all right?" },
-        { pt: "O serviço está incluído.", say: "oo sehr-VEE-soo ees-TAH ĩ-kloo-EE-doo", en: "Service is included.", note: "Most restaurants add 10% to the bill. It's optional, but usually paid." },
+        { pt: "O serviço está incluído.", say: "oo sehr-VEE-soo ees-TAH ĩ-kloo-EE-doo", en: "Service is included.", note: "Most restaurants add 10% to the bill, called *os dez por cento*. It's optional, but usually paid." },
         { pt: "Débito ou crédito?", say: "DEH-bee-too oh KREH-jee-too", en: "Debit or credit?" },
         { pt: "CPF na nota?", say: "seh-peh-EH-fee nuh NAW-tuh", en: "Your tax number on the receipt?", note: "Brazilians can add their tax number for rebates. Just say *Não, obrigado.*" },
       ],
@@ -44,7 +44,7 @@ PT.register({
       title: "Kinds of places and things on the bill",
       items: [
         { pt: "o garçom / a garçonete", say: "oo gar-SÕ / uh gar-soh-NEH-chee", en: "waiter / waitress" },
-        { pt: "o por quilo", say: "oo poor KEE-loo", en: "pay-by-weight buffet", note: "Very common at lunch: serve yourself, then the plate is weighed." },
+        { pt: "o por quilo", say: "oo poor KEE-loo", en: "pay-by-weight buffet", note: "Very common at lunch: serve yourself, then the plate is weighed. Also called *self-service*." },
         { pt: "o rodízio", say: "oo hoh-JEE-zyoo", en: "all-you-can-eat (served at the table)", note: "Waiters bring meat or pizza around until you say stop." },
         { pt: "a lanchonete", say: "uh lã-shoh-NEH-chee", en: "snack bar" },
         { pt: "a porção", say: "uh por-SÃW", en: "sharing plate", note: "Bar snacks for the table, like fries or fried cassava." },

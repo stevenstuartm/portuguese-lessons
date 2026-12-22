@@ -63,6 +63,27 @@ PT.register({
     },
     {
       type: "cards",
+      title: "Myself, yourself: verbs with se",
+      intro: "Some verbs come with a short word that points back to whoever is acting, like English “myself.” It goes before the verb: *me* for *eu*, *nos* for *nós*, and *se* for everyone else (*você*, *ele*, *ela*, *a gente*, *vocês*, *eles*).",
+      items: [
+        { pt: "se chamar", say: "see shah-MAR", en: "to be called", ex: ["Eu me chamo Ana.", "My name is Ana."] },
+        { pt: "se sentir", say: "see sẽ-CHEER", en: "to feel", ex: ["Eu me sinto melhor.", "I feel better."] },
+        { pt: "se levantar", say: "see leh-vã-TAR", en: "to get up", ex: ["Eu me levanto às sete.", "I get up at seven."] },
+        { pt: "se lembrar (de)", say: "see lẽ-BRAR jee", en: "to remember", ex: ["Você se lembra de mim?", "Do you remember me?"], note: "Often said without *se*: *Você lembra de mim?*" },
+        { pt: "se preocupar (com)", say: "see preh-oh-koo-PAR kõ", en: "to worry (about)", ex: ["Não se preocupe.", "Don't worry."] },
+        { pt: "se acostumar (com)", say: "see ah-kohs-too-MAR kõ", en: "to get used to", ex: ["Já me acostumei.", "I've gotten used to it."] },
+        { pt: "se casar (com)", say: "see kah-ZAR kõ", en: "to get married (to)", ex: ["Eles se casaram em maio.", "They got married in May."] },
+        { pt: "se divertir", say: "see jee-vehr-CHEER", en: "to have fun", ex: ["A gente se divertiu muito.", "We had a lot of fun."] },
+        { pt: "se sentar", say: "see sẽ-TAR", en: "to sit down", ex: ["Pode se sentar.", "You can sit down."] },
+        { pt: "se ver", say: "see vayr", en: "to see each other", ex: ["A gente se vê!", "See you!"], note: "With more than one person, *se* can mean “each other.”" },
+      ],
+    },
+    {
+      type: "tip",
+      text: "In casual speech, *se* is often dropped: *Senta aí.* (Sit down.) · *Lembra?* (Remember?)",
+    },
+    {
+      type: "cards",
       title: "With me, for me",
       items: [
         { pt: "para mim / pra mim", say: "PAH-ruh mĩ / prah mĩ", en: "for me", ex: ["É pra mim?", "Is it for me?"], note: "After words like *para* (for), “me” becomes *mim*. *Pra* is the spoken short form of *para*." },

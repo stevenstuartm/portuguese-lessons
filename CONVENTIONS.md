@@ -7,6 +7,8 @@ This is the spec every data file follows. If a file breaks a rule here, fix the 
 - **Spoken Brazilian Portuguese, São Paulo accent.** Teach what people actually say. Mark a formal or written form with `tag: "formal"`, and include it only when it's commonly needed.
 - Use *você* forms. Treat *tu* and *vós* as regional or archaic: mention them only in Pronouns and Regional Differences.
 - Use spoken Brazilian word order and pronouns (*eu vi ele*, not *eu o vi*).
+- **Lead with what São Paulo says most.** In every section, the most common São Paulo form comes first (*Tudo bem?* before *E aí?*). A core phrase belongs on the page where someone would look for it, even if it is also in Survival Phrases. When another region's word differs, give the São Paulo word and name the other in a note.
+- **Don't guess at frequency.** If it's unclear whether São Paulo speakers really say something, or how often, flag it for checking with native speakers instead of presenting it as common.
 
 ## Writing rules for notes and examples
 
@@ -57,6 +59,8 @@ Text can use `*word*` (shown as Portuguese/emphasis) and `**word**` (bold). Neve
 | `tip` | `text` | one short side remark |
 
 Every section can also have `title` and `intro`.
+
+A learner's *Got it / Still learning* marks are saved by topic `id` + the card's `pt` (for `conjugation`: + section `title` + `inf`). Changing any of these clears that card's mark, so leave them alone when an edit doesn't need it.
 
 To add a new content type, add a renderer in `app/render.js` (the `R` object) and its styles in `app/style.css`. Existing data files don't change.
 

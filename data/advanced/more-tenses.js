@@ -68,18 +68,8 @@ PT.register({
       ],
     },
     {
-      type: "cards",
-      title: "Everyday patterns",
-      items: [
-        { pt: "estava + -ndo", say: "ees-TAH-vuh", en: "was doing", ex: ["Eu estava dormindo quando você ligou.", "I was sleeping when you called."] },
-        { pt: "ia + verb", say: "EE-uh", en: "was going to", ex: ["Eu ia te ligar.", "I was going to call you."] },
-        { pt: "costumar + verb", say: "kohs-too-MAR", en: "to usually do; used to", ex: ["Costumo acordar cedo.", "I usually wake up early."] },
-        { pt: "acabar de + verb", say: "ah-kah-BAR jee", en: "to have just done", ex: ["Acabei de chegar.", "I just got here."] },
-        { pt: "voltar a + verb", say: "vow-TAR ah", en: "to do again", ex: ["Voltou a chover.", "It started raining again."] },
-        { pt: "começar a + verb", say: "koh-meh-SAR ah", en: "to start doing", ex: ["Comecei a estudar português.", "I started studying Portuguese."] },
-        { pt: "parar de + verb", say: "pah-RAR jee", en: "to stop doing", ex: ["Parei de fumar.", "I quit smoking."] },
-        { pt: "ficar + -ndo", say: "fee-KAR", en: "to keep doing", ex: ["Ele ficou falando a noite toda.", "He kept talking all night."] },
-      ],
+      type: "tip",
+      text: "Everyday two-verb patterns such as *estava* + *-ndo* (was doing), *ia* + verb (was going to) and *acabar de* (have just) are in Foundations: Verb + Verb.",
     },
     {
       type: "cards",

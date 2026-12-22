@@ -10,7 +10,7 @@ PT.register({
         { pt: "a roupa", say: "uh HOH-puh", en: "clothes", ex: ["Vou trocar de roupa.", "I'm going to change clothes."], note: "Usually singular." },
         { pt: "a camisa", say: "uh kah-MEE-zuh", en: "shirt (with buttons)", note: "Also a soccer jersey." },
         { pt: "a camiseta", say: "uh kah-mee-ZAY-tuh", en: "T-shirt" },
-        { pt: "a blusa", say: "uh BLOO-zuh", en: "blouse; light sweater" },
+        { pt: "a blusa", say: "uh BLOO-zuh", en: "top; sweater", note: "In São Paulo, *blusa* often means any warm layer: *Leva uma blusa, vai esfriar.*" },
         { pt: "a calça", say: "uh KOW-suh", en: "pants", note: "Singular: *uma calça* = a pair of pants." },
         { pt: "a bermuda", say: "uh behr-MOO-duh", en: "shorts (knee-length)", note: "Also *o short* for shorter shorts." },
         { pt: "a saia", say: "uh SAI-uh", en: "skirt" },

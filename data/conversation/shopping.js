@@ -7,7 +7,7 @@ PT.register({
       type: "cards",
       title: "You say",
       items: [
-        { pt: "Só estou olhando, obrigado.", say: "saw ees-TOH oh-LYÃ-doo oh-bree-GAH-doo", en: "I'm just looking, thanks." },
+        { pt: "Só estou olhando, obrigado.", say: "saw ees-TOH oh-LYÃ-doo oh-bree-GAH-doo", en: "I'm just looking, thanks.", note: "Also: *Só tô dando uma olhada.*" },
         { pt: "Quanto fica?", say: "KWÃ-too FEE-kuh", en: "How much does it come to?" },
         { pt: "Tem em outro tamanho?", say: "tẽy ẽy OH-troo tah-MÃ-nyoo", en: "Do you have it in another size?" },
         { pt: "Tem em outra cor?", say: "tẽy ẽy OH-truh kohr", en: "Do you have it in another color?" },

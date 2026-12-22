@@ -7,8 +7,19 @@ A reference for practical Brazilian Portuguese (São Paulo accent), built for me
 Open `index.html` in a browser (double-click it; no server needed). Microsoft Edge has the best Brazilian voices for the ▶ buttons.
 
 - **Show all:** read and learn.
-- **Hide Portuguese:** see the English, say the Portuguese, then click the card to check. This is the step that turns recognition into recall.
+- **Hide Portuguese:** see the English, say the Portuguese, then click the card to check. This is the step that turns recognition into recall. In dialogues only your lines are hidden, so you can play your part.
 - **Hide English:** the reverse.
+
+When a card is revealed, mark it **Got it** or **Still learning**. Cards marked *Still learning*, from every topic, collect on the **Review** page. Marks are saved in your browser.
+
+Options in the toolbar:
+
+- **Shuffle:** mixes up the card order, so you can't rely on position.
+- **Skip known:** in a hide mode, hides cards marked *Got it*.
+- **Slow audio:** plays the ▶ buttons more slowly.
+- **Speak on reveal:** in *Hide Portuguese*, plays the Portuguese when you reveal it.
+
+Keyboard: **Space** or **Enter** reveals, **G** = got it, **L** = still learning, **arrow keys** move, **P** plays. Press **→** to start from the first card on screen.
 
 ## Organization
 

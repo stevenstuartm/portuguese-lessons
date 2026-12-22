@@ -1,7 +1,7 @@
 PT.register({
   id: "home",
   title: "Home & Daily Items",
-  intro: "Rooms, furniture, the kitchen and bathroom, and household chores. Things you carry and use are in Everyday Objects.",
+  intro: "Rooms, furniture, the kitchen, the table and the bathroom, and household chores. Things you carry and use are in Everyday Objects.",
   sections: [
     {
       type: "cards",
@@ -64,6 +64,19 @@ PT.register({
         { pt: "a frigideira", say: "uh free-zhee-DAY-ruh", en: "frying pan" },
         { pt: "o filtro de água", say: "oo FEEW-troo jee AH-gwuh", en: "water filter", note: "Many homes drink filtered tap water." },
         { pt: "a louça", say: "uh LOH-suh", en: "the dishes" },
+      ],
+    },
+    {
+      type: "cards",
+      title: "Table and cutlery",
+      items: [
+        { pt: "o prato", say: "oo PRAH-too", en: "plate; dish" },
+        { pt: "o copo", say: "oo KAW-poo", en: "glass (for drinking)" },
+        { pt: "a xícara", say: "uh SHEE-kah-ruh", en: "cup" },
+        { pt: "o garfo", say: "oo GAR-foo", en: "fork" },
+        { pt: "a faca", say: "uh FAH-kuh", en: "knife" },
+        { pt: "a colher", say: "uh koh-LYEHR", en: "spoon" },
+        { pt: "o guardanapo", say: "oo gwar-dah-NAH-poo", en: "napkin" },
       ],
     },
     {

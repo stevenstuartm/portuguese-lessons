@@ -84,6 +84,21 @@ PT.register({
       ],
     },
     {
+      type: "conjugation",
+      title: "Past, ongoing: the irregular verbs",
+      intro: "Only four verbs break the imperfect pattern. They are very common.",
+      verbs: [
+        { inf: "ser", say: "sayr", en: "to be (what it is)", forms: [["era", "EH-ruh"], ["era", "EH-ruh"], ["éramos", "EH-ruh-moos"], ["eram", "EH-rãw"]], note: "*Era uma vez…* = Once upon a time…" },
+        { inf: "ter", say: "tayr", en: "to have", forms: [["tinha", "CHEE-nyuh"], ["tinha", "CHEE-nyuh"], ["tínhamos", "CHEE-nyuh-moos"], ["tinham", "CHEE-nyãw"]], note: "*Tinha* also means “there was / there were”: *Tinha muita gente.* (There were a lot of people.)" },
+        { inf: "vir", say: "veer", en: "to come", forms: [["vinha", "VEE-nyuh"], ["vinha", "VEE-nyuh"], ["vínhamos", "VEE-nyuh-moos"], ["vinham", "VEE-nyãw"]] },
+        { inf: "pôr", say: "pohr", en: "to put", forms: [["punha", "POO-nyuh"], ["punha", "POO-nyuh"], ["púnhamos", "POO-nyuh-moos"], ["punham", "POO-nyãw"]] },
+      ],
+    },
+    {
+      type: "tip",
+      text: "*ir* (to go) is regular here, but short enough to look odd: *ia, íamos, iam*. *Eu ia sair.* = I was going to go out.",
+    },
+    {
       type: "tip",
       text: "*Eu comi* = I ate (done). *Eu comia* = I used to eat, or I was eating.",
     },
