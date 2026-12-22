@@ -47,7 +47,7 @@ PT.register({
         ["td", "tudo", "everything"],
         ["hj", "hoje", "today"],
         ["fds", "fim de semana", "weekend"],
-        ["blz", "beleza", "OK; cool"],
+        ["blz", "beleza", "OK; sounds good"],
         ["obg", "obrigado / obrigada", "thanks"],
         ["pfv", "por favor", "please"],
         ["vdd", "verdade", "true; really"],

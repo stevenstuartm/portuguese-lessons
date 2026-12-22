@@ -41,7 +41,9 @@ PT.register({
         { pt: "Claro.", say: "KLAH-roo", en: "Of course." },
         { pt: "Talvez.", say: "tow-VAYS", en: "Maybe." },
         { pt: "Tá. / Tá bom.", say: "tah / tah bõ", en: "OK.", note: "The most common way to say OK." },
-        { pt: "Beleza.", say: "beh-LAY-zuh", en: "Cool. / Sounds good.", tag: "casual" },
+        { pt: "Beleza.", say: "beh-LAY-zuh", en: "OK. / Sounds good. / Deal.", tag: "casual", note: "Agreement, not an adjective. For “cool” say *legal*." },
+        { pt: "Legal!", say: "leh-GOW", en: "Cool! / Nice!", note: "The everyday word for “cool.”" },
+        { pt: "Ótimo!", say: "AW-chee-moo", en: "Great!" },
       ],
     },
     {
