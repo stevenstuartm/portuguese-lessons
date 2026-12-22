@@ -33,11 +33,11 @@ The full key is on the Sounds page (`data/foundations/sounds.js`). In short:
 
 ## Data format
 
-Each topic is one file, `data/<group-folder>/<id>.js`:
+Each topic is one file, `data/<group-folder>/<id>.js`. File and folder names use only lowercase letters, digits and hyphens, and the file name matches the `id`. GitHub Pages treats `Food.js` and `food.js` as different files even though Windows doesn't, and it drops names that start with `_`.
 
 ```js
 PT.register({
-  id: "food",                 // must match the id in data/_manifest.js
+  id: "food",                 // must match the id in data/manifest.js
   title: "Food & Drink",
   intro: "One or two plain sentences.",
   sections: [ /* see types below */ ],
@@ -79,6 +79,6 @@ These keep "complete" finite. They count items, not sections.
 
 ## Workflow
 
-- **Build a topic:** ask Claude to "build `<id>`". It writes the data file and adds `file:` to that entry in `data/_manifest.js`.
+- **Build a topic:** ask Claude to "build `<id>`". It writes the data file and adds `file:` to that entry in `data/manifest.js`.
 - **Update a topic:** ask Claude to "add …", "fix …" or "split …" for that topic. Only that data file changes.
 - **Check:** run `node tools/lint.js` after any change. It must report 0 errors; fix warnings or confirm they're intended. When a phrase is in several topics (`--dups`), an edit to one copy usually belongs in the others.

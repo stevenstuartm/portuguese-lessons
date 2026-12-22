@@ -27,13 +27,13 @@ function run(file) {
   vm.runInContext(code, sandbox, { filename: path.relative(ROOT, file) });
 }
 
-run(path.join(DATA, "_manifest.js"));
+run(path.join(DATA, "manifest.js"));
 const manifest = sandbox.PT.manifest;
 const ids = new Set();
 const entries = [];
 for (const g of manifest) {
   for (const e of g.items) {
-    if (ids.has(e.id)) err("_manifest.js", `id "${e.id}" is listed twice`);
+    if (ids.has(e.id)) err("manifest.js", `id "${e.id}" is listed twice`);
     ids.add(e.id);
     entries.push({ ...e, group: g.group });
   }
@@ -42,7 +42,7 @@ let unbuilt = 0;
 for (const e of entries) {
   if (!e.file) { unbuilt++; continue; }
   const file = path.join(DATA, e.file);
-  if (!fs.existsSync(file)) { err("_manifest.js", `"${e.id}" points to missing file ${e.file}`); continue; }
+  if (!fs.existsSync(file)) { err("manifest.js", `"${e.id}" points to missing file ${e.file}`); continue; }
   const expected = path.basename(e.file, ".js");
   if (expected !== e.id) warn(e.file, `file name doesn't match id "${e.id}"`);
   sandbox.PT._last = null;
@@ -59,6 +59,49 @@ for (const dir of fs.readdirSync(DATA, { withFileTypes: true })) {
   for (const f of fs.readdirSync(path.join(DATA, dir.name))) {
     const rel = `${dir.name}/${f}`;
     if (f.endsWith(".js") && !entries.some((e) => e.file === rel)) warn(rel, "not in the manifest, so it never shows");
+  }
+}
+
+// ---------- published paths ----------
+// Windows ignores letter case in paths; GitHub Pages doesn't. So every path the site loads must match
+// the real file name exactly, both on disk and in git (git can keep an old case after a rename on Windows).
+const served = ["data/manifest.js", ...entries.filter((e) => e.file).map((e) => "data/" + e.file)];
+const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+for (const m of html.matchAll(/\b(?:src|href)="([^"#?]+)"/g)) {
+  if (!/^(https?:|mailto:|\/\/)/.test(m[1])) served.unshift(m[1]);
+}
+function onDisk(rel) { // the path as the disk spells it, or null
+  let dir = ROOT;
+  const out = [];
+  for (const part of rel.split("/")) {
+    let names;
+    try { names = fs.readdirSync(dir); } catch { return null; }
+    const real = names.find((n) => n.toLowerCase() === part.toLowerCase());
+    if (!real) return null;
+    out.push(real);
+    dir = path.join(dir, real);
+  }
+  return out.join("/");
+}
+let tracked = null;
+try {
+  tracked = require("child_process").execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+    .split("\n").filter(Boolean);
+} catch { /* not a git checkout: skip the git check */ }
+const trackedSet = new Set(tracked || []);
+for (const rel of new Set(served)) {
+  const where = rel.startsWith("data/") && rel !== "data/manifest.js" ? rel.slice(5) : rel;
+  // Lowercase letters, digits and hyphens only. A leading _ would also be dropped by Jekyll.
+  for (const part of rel.split("/")) {
+    if (!/^[a-z0-9][a-z0-9-]*(\.[a-z0-9]+)?$/.test(part)) err(where, `"${part}" in a published path: use lowercase letters, digits and hyphens only`);
+  }
+  const real = onDisk(rel);
+  if (!real) { if (!rel.startsWith("data/") || rel === "data/manifest.js") err("index.html", `loads ${rel}, which doesn't exist`); continue; }
+  if (real !== rel) { err(where, `loaded as ${rel} but the file is ${real}: works on Windows, fails on GitHub Pages`); continue; }
+  if (tracked && !trackedSet.has(rel)) {
+    const g = (tracked || []).find((t) => t.toLowerCase() === rel.toLowerCase());
+    if (g) err(where, `git has this file as ${g}, so GitHub Pages won't find ${rel}. Fix with: git mv -f "${g}" "${rel}"`);
+    else warn(where, "not added to git yet, so it won't be published");
   }
 }
 
