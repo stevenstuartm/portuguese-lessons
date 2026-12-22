@@ -550,6 +550,7 @@
     const head = cut < 0 ? raw : raw.slice(0, cut);
     const rest = cut < 0 ? "" : raw.slice(cut + 1);
     const id = head || (all.find((e) => e.file) || {}).id;
+    setMenu(false);
     if (id === "review") return renderReview(token, keepScroll);
     if (id === "search") return renderSearch(rest, token);
     const entry = all.find((e) => e.id === id);
@@ -568,6 +569,7 @@
   // Typing searches as you go. The first keystroke adds a history entry, so Back returns to where you were.
   function wireSearch() {
     const input = $("#search");
+    if (window.matchMedia("(pointer: coarse)").matches) input.placeholder = "Search"; // no "/" key on a phone
     let timer;
     input.addEventListener("input", () => {
       clearTimeout(timer);
@@ -689,8 +691,26 @@
     el.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
+  // ---------- menu: a drawer on small screens ----------
+  function setMenu(open) {
+    document.body.classList.toggle("menu-open", open);
+    $(".menu-btn").setAttribute("aria-expanded", String(open));
+    if (open) {
+      const a = $("#nav li.active > a");
+      if (a) a.scrollIntoView({ block: "center" });
+    }
+  }
+
   document.addEventListener("click", (e) => {
     const t = e.target;
+    if (t.closest(".menu-btn")) return setMenu(!document.body.classList.contains("menu-open"));
+    // Picking a topic or section, or tapping outside, closes the drawer.
+    if (t.closest(".backdrop") || (t.closest("#nav") && t.closest("a, [data-jump]"))) setMenu(false);
+    const optsBtn = t.closest(".opts-toggle");
+    if (optsBtn) {
+      const open = $(".toolbar").classList.toggle("opts-open");
+      return optsBtn.setAttribute("aria-expanded", String(open));
+    }
     const result = t.closest("[data-find]");
     if (result) pendingFind = { key: result.dataset.find, ft: result.dataset.findText };
     if (t.closest("a")) return; // links navigate; they never reveal a card
@@ -716,6 +736,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); $(".menu-btn").focus(); return; }
     const active = document.activeElement;
     const typing = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA");
     if (e.key === "/" && !typing) { e.preventDefault(); $("#search").focus(); $("#search").select(); return; }

@@ -8,11 +8,13 @@
 </head>
 <body>
   <aside class="sidebar">
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <a class="brand" href="#">Português <span>do Brasil</span></a>
     <input id="search" class="search" type="search" placeholder="Search  ( / )" aria-label="Search Portuguese or English" autocomplete="off" spellcheck="false">
     <a class="review-link" href="#review">Review <span id="review-count" class="count"></span></a>
-    <nav id="nav"></nav>
+    <nav id="nav" aria-label="Topics"></nav>
   </aside>
+  <div class="backdrop" aria-hidden="true"></div>
 
   <main>
     <div class="toolbar">
@@ -22,7 +24,8 @@
         <button type="button" data-mode="test-pt">Hide Portuguese</button>
         <button type="button" data-mode="test-en">Hide English</button>
       </div>
-      <div class="opts" role="group" aria-label="Options">
+      <button type="button" class="opts-toggle" aria-expanded="false" aria-controls="opts">Options</button>
+      <div class="opts" id="opts" role="group" aria-label="Options">
         <button type="button" data-opt="shuffle" aria-pressed="false" title="Mix up the order of the cards on each page">Shuffle</button>
         <button type="button" data-opt="skipKnown" aria-pressed="false" title="In a hide mode, hide cards marked Got it">Skip known</button>
         <button type="button" data-opt="slow" aria-pressed="false" title="Play audio more slowly">Slow audio</button>
