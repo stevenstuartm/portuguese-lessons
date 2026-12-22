@@ -61,7 +61,7 @@ PT.register({
         { pt: "Leva um pouco pra casa!", say: "LEH-vuh ũ POH-koo prah KAH-zuh", en: "Take some home!", tag: "you'll hear" },
         { pt: "Obrigado por tudo, tava tudo ótimo.", say: "oh-bree-GAH-doo poor TOO-doo TAH-vuh TOO-doo AW-chee-moo", en: "Thanks for everything, it was all great.", note: "*tava* is short for *estava* (was)." },
         { pt: "Manda notícia quando chegar.", say: "MÃ-duh noh-CHEE-syuh KWÃ-doo sheh-GAR", en: "Let us know when you get home.", tag: "you'll hear", note: "Send a quick message when you arrive. It's expected." },
-        { pt: "Vai com Deus.", say: "vai kõ DEHWS", en: "Go with God. (safe travels)", tag: "you'll hear", note: "Reply: *Amém* or *Fica com Deus*." },
+        { pt: "Vai com Deus.", say: "vai kõ dehws", en: "Go with God. (safe travels)", tag: "you'll hear", note: "Reply: *Amém* or *Fica com Deus*." },
       ],
     },
     {

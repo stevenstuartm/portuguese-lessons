@@ -55,6 +55,20 @@ app/style.css       all styling
 data/_manifest.js   the menu: groups and topics, ordered by importance
 data/<group>/*.js   content, one file per topic
 CONVENTIONS.md      the rules every content file follows
+tools/lint.js       checks every content file against those rules
 ```
 
 Content and presentation are separate, so the look can change without touching any data.
+
+## Check the content
+
+After editing any data file, run (needs [Node.js](https://nodejs.org), nothing to install):
+
+```
+node tools/lint.js
+```
+
+**Errors** break something and must be fixed: a file that doesn't load, a missing field, a link to a topic that doesn't exist, HTML in the data, two sections with the same address, or a card listed twice in one topic (its *Got it* mark would apply to both). **Warnings** are worth a look: a say-it spelling without exactly one stressed syllable, unmatched `*`, timing words like "now that you know", a topic named in plain text instead of `[[id]]`, a grammar word with no Grammar Words entry, or the same phrase said differently in two topics.
+
+- `node tools/lint.js --dups` lists every phrase that appears in more than one topic. That's allowed, but the list shows where an edit may need repeating.
+- `node tools/lint.js --sizes` lists each topic's item count against its size target.

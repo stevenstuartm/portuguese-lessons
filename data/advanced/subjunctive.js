@@ -88,7 +88,7 @@ PT.register({
       items: [
         { pt: "Seja bem-vindo!", say: "SAY-zhuh bẽy-VĨ-doo", en: "Welcome!" },
         { pt: "Que seja.", say: "kee SAY-zhuh", en: "So be it. / Whatever." },
-        { pt: "Deus queira!", say: "DEHWS KAY-ruh", en: "God willing!" },
+        { pt: "Deus queira!", say: "dehws KAY-ruh", en: "God willing!" },
         { pt: "Seja como for.", say: "SAY-zhuh KÕ-moo fohr", en: "Be that as it may." },
       ],
     },
@@ -164,7 +164,7 @@ PT.register({
         { pt: "Se você quiser, a gente vai.", say: "see voh-SAY kee-ZEHR uh ZHẼ-chee vai", en: "If you want, we'll go." },
         { pt: "Assim que puder, me avisa.", say: "ah-SĨ kee poo-DEHR mee ah-VEE-zuh", en: "Let me know as soon as you can." },
         { pt: "Como você quiser.", say: "KÕ-moo voh-SAY kee-ZEHR", en: "Whatever you like." },
-        { pt: "Seja o que Deus quiser.", say: "SAY-zhuh oo kee DEHWS kee-ZEHR", en: "Whatever will be, will be." },
+        { pt: "Seja o que Deus quiser.", say: "SAY-zhuh oo kee dehws kee-ZEHR", en: "Whatever will be, will be." },
       ],
     },
     {

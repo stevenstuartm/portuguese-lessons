@@ -23,8 +23,31 @@
   const saveProgress = () => store.set("pt-progress", progress);
 
   // A card's identity: its topic + its Portuguese. Conjugation cards repeat a verb across tenses, so they add the section title.
+  // A verb can be listed in several sections of one topic (present, past, future), so verb lists
+  // and conjugations include the section title. Cards stay topic + pt.
   function itemKey(topic, s, it) {
-    return s.type === "conjugation" ? `${topic}|${s.title || ""}|${it.inf}` : `${topic}|${it.pt}`;
+    if (s.type === "conjugation") return `${topic}|${s.title || ""}|${it.inf}`;
+    if (s.type === "verbs") return `${topic}|${s.title || ""}|${it.pt}`;
+    return `${topic}|${it.pt}`;
+  }
+  // Marks saved before verb lists were keyed by section used topic + pt: move them to the new keys.
+  function migrateKeys(topic, cat) {
+    let changed = false;
+    const cardPts = new Set();
+    cat.sections.forEach((s) => { if (s.type === "cards") s.items.forEach((it) => cardPts.add(it.pt)); });
+    const old = new Set();
+    cat.sections.forEach((s) => {
+      if (s.type !== "verbs") return;
+      s.items.forEach((it) => {
+        const was = `${topic}|${it.pt}`;
+        if (progress[was] == null || cardPts.has(it.pt)) return;
+        const k = itemKey(topic, s, it);
+        if (progress[k] == null) { progress[k] = progress[was]; changed = true; }
+        old.add(was);
+      });
+    });
+    old.forEach((k) => { delete progress[k]; changed = true; });
+    if (changed) saveProgress();
   }
   const ctx = { topic: "" }; // the topic being rendered, for card keys
 
@@ -439,15 +462,20 @@
   // Review: every card marked "Still learning", from every topic, grouped by topic.
   async function renderReview(token, keepScroll) {
     setActive("review", null);
-    const byTopic = {};
-    Object.keys(progress).filter((k) => progress[k] === "learning").forEach((k) => {
-      const t = k.split("|")[0];
-      (byTopic[t] = byTopic[t] || new Set()).add(k);
-    });
+    const learningByTopic = () => {
+      const by = {};
+      Object.keys(progress).filter((k) => progress[k] === "learning").forEach((k) => {
+        const t = k.split("|")[0];
+        (by[t] = by[t] || new Set()).add(k);
+      });
+      return by;
+    };
+    let byTopic = learningByTopic();
     const all = entries();
     const topics = all.filter((e) => e.file && byTopic[e.id]);
     const cats = await Promise.all(topics.map((e) => loadTopic(e).catch(() => null)));
     if (token !== routeSeq) return;
+    byTopic = learningByTopic(); // loading may have moved old keys
 
     // Forget saved keys whose topic or card no longer exists, so the count stays honest.
     let pruned = false;
@@ -498,7 +526,11 @@
       loading[entry.id] = new Promise((resolve, reject) => {
         const tag = document.createElement("script");
         tag.src = "data/" + entry.file;
-        tag.onload = () => resolve(PT.categories[entry.id] || null);
+        tag.onload = () => {
+          const cat = PT.categories[entry.id] || null;
+          if (cat) migrateKeys(entry.id, cat);
+          resolve(cat);
+        };
         tag.onerror = () => { delete loading[entry.id]; reject(new Error("missing")); };
         document.head.appendChild(tag);
       });

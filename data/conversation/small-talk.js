@@ -89,7 +89,7 @@ PT.register({
         { pt: "Manda um beijo pra...", say: "MÃ-duh ũ BAY-zhoo prah", en: "Send my love to...", note: "Literally “send a kiss to.”" },
         { pt: "Beijo! / Beijos!", say: "BAY-zhoo / BAY-zhoos", en: "Bye! (literally “kisses”)", note: "A common goodbye with friends and family, in person, on calls and in messages." },
         { pt: "Abraço!", say: "ah-BRAH-soo", en: "Bye! (literally “hug”)", note: "The usual goodbye between men." },
-        { pt: "Fica com Deus.", say: "FEE-kuh kõ DEHWS", en: "Take care. (literally “stay with God”)", note: "A warm goodbye, especially from older people." },
+        { pt: "Fica com Deus.", say: "FEE-kuh kõ dehws", en: "Take care. (literally “stay with God”)", note: "A warm goodbye, especially from older people." },
       ],
     },
     {

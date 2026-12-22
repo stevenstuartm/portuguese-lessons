@@ -95,7 +95,7 @@ PT.register({
       type: "cards",
       title: "Sounds and expressions",
       items: [
-        { pt: "au-au", say: "ow-ow", en: "woof" },
+        { pt: "au-au", say: "ow-OW", en: "woof" },
         { pt: "miau", say: "mee-OW", en: "meow" },
         { pt: "Que bicho te mordeu?", say: "kee BEE-shoo chee mor-DEHW", en: "What's gotten into you?", note: "Literally “What animal bit you?”" },
       ],

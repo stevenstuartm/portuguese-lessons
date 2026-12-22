@@ -35,7 +35,7 @@ PT.register({
         { pt: "O que você acha de…?", say: "oo kee voh-SAY AH-shuh jee", en: "What do you think of…?", ex: ["O que você acha de São Paulo?", "What do you think of São Paulo?"] },
         { pt: "Você concorda?", say: "voh-SAY kõ-KAWR-duh", en: "Do you agree?" },
         { pt: "Qual você prefere?", say: "kwow voh-SAY preh-FEH-ree", en: "Which one do you prefer?" },
-        { pt: "Sério? Por quê?", say: "SEH-ryoo · poor KAY", en: "Really? Why?" },
+        { pt: "Sério? Por quê?", say: "SEH-ryoo · poor kay", en: "Really? Why?" },
       ],
     },
     {

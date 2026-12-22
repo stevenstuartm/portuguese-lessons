@@ -61,7 +61,7 @@ Text can use `*word*` (shown as Portuguese/emphasis), `**word**` (bold) and `[[t
 
 Every section can also have `title` and `intro`. A section's address is made from its title (`#verbs/regular-ar-verbs`), so renaming a section breaks links to it.
 
-A learner's *Got it / Still learning* marks are saved by topic `id` + the card's `pt` (for `conjugation`: + section `title` + `inf`). Changing any of these clears that card's mark, so leave them alone when an edit doesn't need it.
+A learner's *Got it / Still learning* marks are saved by topic `id` + the card's `pt` (for `verbs`: + section `title`; for `conjugation`: + section `title` + `inf`). So a card's `pt` can appear only once per topic, and a verb only once per section. Changing any of these clears that card's mark, so leave them alone when an edit doesn't need it.
 
 To add a new content type, add a renderer in `app/render.js` (the `R` object) and its styles in `app/style.css`. Existing data files don't change.
 
@@ -81,3 +81,4 @@ These keep "complete" finite. They count items, not sections.
 
 - **Build a topic:** ask Claude to "build `<id>`". It writes the data file and adds `file:` to that entry in `data/_manifest.js`.
 - **Update a topic:** ask Claude to "add …", "fix …" or "split …" for that topic. Only that data file changes.
+- **Check:** run `node tools/lint.js` after any change. It must report 0 errors; fix warnings or confirm they're intended. When a phrase is in several topics (`--dups`), an edit to one copy usually belongs in the others.

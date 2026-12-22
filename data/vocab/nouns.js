@@ -336,7 +336,7 @@ PT.register({
         { pt: "a exposição", say: "uh ees-poh-zee-SÃW", en: "exhibition" },
         { pt: "a cultura", say: "uh koow-TOO-ruh", en: "culture" },
         { pt: "a religião", say: "uh heh-lee-zhee-ÃW", en: "religion" },
-        { pt: "Deus", say: "DEHWS", en: "God", note: "Heard in many everyday phrases: *Graças a Deus* (thank God), *Se Deus quiser* (God willing)." },
+        { pt: "Deus", say: "dehws", en: "God", note: "Heard in many everyday phrases: *Graças a Deus* (thank God), *Se Deus quiser* (God willing)." },
       ],
     },
     {

@@ -24,7 +24,7 @@ PT.register({
         { pt: "dourado", say: "doh-RAH-doo", en: "gold" },
         { pt: "prateado", say: "prah-chee-AH-doo", en: "silver" },
         { pt: "colorido", say: "koh-loh-REE-doo", en: "colorful" },
-        { pt: "cor-de-rosa", say: "KOHR jee HAW-zuh", en: "pink", note: "Same as *rosa*. Never changes." },
+        { pt: "cor-de-rosa", say: "kohr jee HAW-zuh", en: "pink", note: "Same as *rosa*. Never changes." },
         { pt: "lilás", say: "lee-LAHS", en: "lilac; light purple", note: "Never changes." },
         { pt: "vinho", say: "VEE-nyoo", en: "burgundy; wine red", note: "Never changes: *uma blusa vinho*." },
         { pt: "creme", say: "KREH-mee", en: "cream; off-white", note: "Never changes." },
