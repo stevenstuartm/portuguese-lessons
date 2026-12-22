@@ -1,7 +1,7 @@
 PT.register({
   id: "home",
   title: "Home & Daily Items",
-  intro: "Rooms, furniture, the kitchen, the table and the bathroom, and household chores. Things you carry and use are in [[objects]].",
+  intro: "Things you carry and use are in [[objects]].",
   sections: [
     {
       type: "cards",

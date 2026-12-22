@@ -1,7 +1,6 @@
 PT.register({
   id: "idioms",
   title: "Idioms",
-  intro: "Everyday expressions whose meaning isn't obvious from the words. Each card gives the meaning; the note gives the literal words, which help them stick.",
   sections: [
     {
       type: "cards",

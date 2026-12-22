@@ -1,7 +1,7 @@
 PT.register({
   id: "brazilian-food",
   title: "Brazilian Food & Bakeries",
-  intro: "Dishes, snacks and sweets you'll meet in São Paulo, and how to order at a *padaria* (bakery-café). Everyday foods are in [[food]].",
+  intro: "Everyday foods are in [[food]].",
   sections: [
     {
       type: "cards",
@@ -22,7 +22,7 @@ PT.register({
     {
       type: "cards",
       title: "Savory snacks and street food",
-      intro: "Savory snacks are called *salgados*. You'll find them at every bakery and snack bar.",
+      intro: "Savory snacks are called *salgados*.",
       items: [
         { pt: "o pão de queijo", say: "oo pãw jee KAY-zhoo", en: "cheese bread", note: "Small, chewy cheese rolls, eaten with coffee." },
         { pt: "a coxinha", say: "uh koh-SHEE-nyuh", en: "chicken croquette", note: "Teardrop-shaped, fried, filled with shredded chicken." },

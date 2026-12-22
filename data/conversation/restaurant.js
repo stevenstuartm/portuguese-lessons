@@ -1,7 +1,7 @@
 PT.register({
   id: "restaurant",
   title: "Restaurants & Cafés",
-  intro: "Getting a table, ordering, paying, and what the staff will say to you. Food words are in [[food]].",
+  intro: "Food words are in [[food]].",
   sections: [
     {
       type: "cards",

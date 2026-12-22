@@ -10,12 +10,16 @@ This is the spec every data file follows. If a file breaks a rule here, fix the 
 - **Lead with what São Paulo says most.** In every section, the most common São Paulo form comes first (*Tudo bem?* before *E aí?*). A core phrase belongs on the page where someone would look for it, even if it is also in Survival Phrases. When another region's word differs, give the São Paulo word and name the other in a note.
 - **Don't guess at frequency.** If it's unclear whether São Paulo speakers really say something, or how often, flag it for checking with native speakers instead of presenting it as common.
 
+## Site interface
+
+- **Mobile first, touch only.** Every feature must work by tapping on a phone. Don't add keyboard shortcuts or key handlers, or features that only make sense with a keyboard or mouse (hover-only controls, focus navigation). The one exception is the phone keyboard's own Go key in the search box.
+
 ## Writing rules for notes and examples
 
 1. **Assume nothing.** Topics are read in any order, so every note must make sense on its own. Use a grammar term only if the note explains it in plain words, or links the topic that does. Every grammar term used anywhere must have an entry in Grammar Words (`data/foundations/grammar-words.js`).
 2. **No timing or sequencing.** Never write "first week", "now that you know…", "later you'll…" or anything similar. Order comes only from where a topic sits in the menu.
 3. **One idea, one or two short sentences.** If a point needs more than that, move it into a `concept` section or drop it.
-4. **An empty field beats a vague one.** Never pad an entry.
+4. **An empty field beats a vague one.** Never pad an entry. Text must teach something: a rule, how or when a word is used, or where related words live. Leave out intros, notes and tips that restate a title, list what a page or section contains, give study advice ("learn these by heart"), or reassure ("you'll be understood anyway"). An intro is optional.
 5. **Each example:** one short sentence, showing the item's most common use, with a full natural translation. Give the literal meaning only when it helps memory.
 6. **Gendered forms:** say plainly who uses which (e.g. "Men say *obrigado*. Women say *obrigada*.").
 7. Always list nouns with their article (*o livro*, *a mesa*) so the gender comes with the word.
@@ -39,7 +43,7 @@ Each topic is one file, `data/<group-folder>/<id>.js`. File and folder names use
 PT.register({
   id: "food",                 // must match the id in data/manifest.js
   title: "Food & Drink",
-  intro: "One or two plain sentences.",
+  intro: "Optional: a rule or a pointer to a related topic.",
   sections: [ /* see types below */ ],
 });
 ```

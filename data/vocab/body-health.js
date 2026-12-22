@@ -1,7 +1,6 @@
 PT.register({
   id: "body-health",
   title: "Body & Health",
-  intro: "Parts of the body, how to say what hurts, and the words you need at a pharmacy or doctor.",
   sections: [
     {
       type: "cards",

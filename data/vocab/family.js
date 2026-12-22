@@ -1,7 +1,6 @@
 PT.register({
   id: "family",
   title: "Family & People",
-  intro: "Family members, people in general, and relationship status. Most words have a masculine and a feminine form.",
   sections: [
     {
       type: "cards",

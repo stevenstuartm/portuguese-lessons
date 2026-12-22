@@ -1,7 +1,7 @@
 PT.register({
   id: "verbs",
   title: "Common Verbs",
-  intro: "The most useful verbs. Regular verbs follow the patterns in [[verb-system]]. Irregular verbs show only the forms that break the pattern; all their other forms are regular.",
+  intro: "Regular verbs follow the patterns in [[verb-system]]. Irregular verbs show only the forms that break the pattern; all their other forms are regular.",
   sections: [
     {
       type: "verbs",
@@ -30,7 +30,6 @@ PT.register({
     {
       type: "verbs",
       title: "Verbs that change in the “I” form",
-      intro: "Only the forms shown are different. Everything else follows the regular pattern.",
       items: [
         { pt: "conhecer", say: "koh-nyeh-SAYR", en: "to know (a person, a place); to meet", forms: [["I know", "conheço", "koh-NYAY-soo"]], ex: ["Você conhece São Paulo?", "Have you been to São Paulo?"], note: "For knowing facts, use *saber*." },
         { pt: "ouvir", say: "oh-VEER", en: "to hear", forms: [["I hear", "ouço", "OH-soo"]] },

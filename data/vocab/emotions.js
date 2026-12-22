@@ -1,7 +1,7 @@
 PT.register({
   id: "emotions",
   title: "Feelings",
-  intro: "How you feel, and quick reactions. Words ending in *-o* switch to *-a* when a woman is talking about herself.",
+  intro: "Words ending in *-o* switch to *-a* when a woman is talking about herself.",
   sections: [
     {
       type: "concept",

@@ -6,20 +6,17 @@ A reference for practical Brazilian Portuguese (São Paulo accent), built for me
 
 Open `index.html` in a browser (double-click it; no server needed). Microsoft Edge has the best Brazilian voices for the ▶ buttons.
 
-- **Show all:** read and learn.
-- **Hide Portuguese:** see the English, say the Portuguese, then click the card to check. This is the step that turns recognition into recall. In dialogues only your lines are hidden, so you can play your part.
-- **Hide English:** the reverse.
+The filter buttons in the toolbar. With none selected, every card shows in full.
 
-When a card is revealed, mark it **Got it** or **Still learning**. Cards marked *Still learning*, from every topic, collect on the **Review** page. Marks are saved in your browser.
+- **PT** (hide Portuguese): see the English, say the Portuguese, then tap the card to check. In dialogues only your lines are hidden, so you can play your part.
+- **EN** (hide English): the reverse.
+- **Shuffle** (crossed arrows): mixes up the card order, so you can't rely on position.
+- **Skip known** (crossed-out check): hides cards marked *Got it*.
+- **✕** (right end, shown only when a filter is on): clears them all.
 
-Options in the toolbar:
+Tap a filter again to turn it off. When a card is revealed, mark it **Got it** or **Still learning**. Cards marked *Still learning*, from every topic, collect on the **Review** page. Marks are saved in your browser.
 
-- **Shuffle:** mixes up the card order, so you can't rely on position.
-- **Skip known:** in a hide mode, hides cards marked *Got it*.
-- **Slow audio:** plays the ▶ buttons more slowly.
-- **Speak on reveal:** in *Hide Portuguese*, plays the Portuguese when you reveal it.
-
-Keyboard: **Space** or **Enter** reveals, **G** = got it, **L** = still learning, **arrow keys** move, **P** plays. Press **→** to start from the first card on screen.
+The site is built for phones first: everything works by tapping, and there are no keyboard shortcuts.
 
 Finding things:
 

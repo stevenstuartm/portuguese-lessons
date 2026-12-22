@@ -1,7 +1,7 @@
 PT.register({
   id: "adjectives",
   title: "Common Adjectives",
-  intro: "Describing words, mostly in opposite pairs, then nationalities and how to compare. Each is listed in its masculine form; words ending in *-o* switch to *-a* for feminine nouns (see [[articles-gender]]).",
+  intro: "Each is listed in its masculine form; words ending in *-o* switch to *-a* for feminine nouns (see [[articles-gender]]).",
   sections: [
     {
       type: "cards",

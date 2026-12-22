@@ -1,7 +1,7 @@
 PT.register({
   id: "articles-gender",
   title: "Articles, Gender & Contractions",
-  intro: "Every noun is masculine or feminine, and the small words around it change to match. This topic covers “the” and “a,” how to tell a noun's gender, plurals, and the short merged words like *do* and *na*.",
+  intro: "Every noun is masculine or feminine, and the small words around it change to match.",
   sections: [
     {
       type: "concept",
@@ -51,7 +51,6 @@ PT.register({
     {
       type: "cards",
       title: "Common exceptions",
-      intro: "Common words that break the ending patterns.",
       items: [
         { pt: "o dia", say: "oo JEE-uh", en: "the day", ex: ["Bom dia!", "Good morning!"], note: "Masculine, though it ends in -a." },
         { pt: "o mapa", say: "oo MAH-puh", en: "the map", note: "Masculine, though it ends in -a." },
@@ -134,7 +133,7 @@ PT.register({
           { pt: "carro → carrão", say: "kah-HÃW", en: "big, fancy car" },
           { pt: "amigo → amigão", say: "ah-mee-GÃW", en: "great buddy" },
           { pt: "palavra → palavrão", say: "pah-lah-VRÃW", en: "swear word (literally “big word”)" },
-        ], note: "Feminine words often become masculine with *-ão*. Learn those with the word." },
+        ], note: "Feminine words often become masculine with *-ão*." },
       ],
     },
     {

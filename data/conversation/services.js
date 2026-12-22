@@ -1,7 +1,7 @@
 PT.register({
   id: "services",
   title: "Services & Errands",
-  intro: "The bank, the pharmacy, renting an apartment, the hair salon and deliveries. Health words are in [[body-health]]. Paying in shops is in [[shopping]].",
+  intro: "Health words are in [[body-health]]. Paying in shops is in [[shopping]].",
   sections: [
     {
       type: "concept",
@@ -62,7 +62,7 @@ PT.register({
         { pt: "Passa a máquina dos lados.", say: "PAH-suh uh MAH-kee-nuh doos LAH-doos", en: "Clippers on the sides." },
         { pt: "a barbearia", say: "uh bar-bee-ah-REE-uh", en: "barbershop" },
         { pt: "fazer a barba", say: "fah-ZAYR uh BAR-buh", en: "to shave; to get a beard trim" },
-        { pt: "fazer as unhas", say: "fah-ZAYR uhs OO-nyuhs", en: "to get your nails done", note: "Manicures are cheap and very common." },
+        { pt: "fazer as unhas", say: "fah-ZAYR uhs OO-nyuhs", en: "to get your nails done" },
       ],
     },
     {

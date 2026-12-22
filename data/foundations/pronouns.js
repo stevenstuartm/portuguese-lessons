@@ -1,7 +1,6 @@
 PT.register({
   id: "pronouns",
   title: "Pronouns",
-  intro: "The words for I, you, he, my, me, this and so on, as they are used in everyday Brazilian speech.",
   sections: [
     {
       type: "cards",

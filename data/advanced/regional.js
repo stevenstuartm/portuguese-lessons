@@ -1,12 +1,10 @@
 PT.register({
   id: "regional",
   title: "Regional Differences",
-  intro: "How Brazil's main regions differ in sound and vocabulary, and how Brazilian Portuguese differs from Portugal's. These pages follow São Paulo; this topic helps with everyone else.",
   sections: [
     {
       type: "table",
       title: "Accents at a glance",
-      intro: "Broad patterns. Every region has local variation.",
       columns: ["Feature", "São Paulo", "Rio de Janeiro", "Northeast", "South"],
       rows: [
         ["*s* at the end of a syllable (*mais*, *festa*)", "s", "sh", "s (sh in some cities)", "s"],

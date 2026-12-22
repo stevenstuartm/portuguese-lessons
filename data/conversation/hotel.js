@@ -1,7 +1,6 @@
 PT.register({
   id: "hotel",
   title: "Hotels & Lodging",
-  intro: "Checking in, asking for things, reporting problems, and checking out.",
   sections: [
     {
       type: "cards",

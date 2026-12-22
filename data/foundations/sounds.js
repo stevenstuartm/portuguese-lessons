@@ -1,7 +1,7 @@
 PT.register({
   id: "sounds",
   title: "Sounds & Pronunciation",
-  intro: "Every word in these pages has a *Say it* line: an English-style spelling of how it sounds in São Paulo. This page is the key to reading those lines.",
+  intro: "Every word in these pages has a *Say it* line: an English-style spelling of how it sounds in São Paulo.",
   sections: [
     {
       type: "concept",
@@ -57,7 +57,6 @@ PT.register({
     {
       type: "sounds",
       title: "Sounds that differ from English",
-      intro: "Each card shows a spelling you will see → how it sounds.",
       items: [
         {
           spell: "ão",
@@ -345,7 +344,7 @@ PT.register({
     },
     {
       type: "tip",
-      text: "Other regions sound different. In Rio, an *s* at the end of a syllable sounds like *sh*. Some regions don't change *d* and *t* to *j* and *ch*. These pages follow São Paulo.",
+      text: "Other regions sound different. In Rio, an *s* at the end of a syllable sounds like *sh*. Some regions don't change *d* and *t* to *j* and *ch*.",
     },
   ],
 });

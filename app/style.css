@@ -86,23 +86,24 @@ main { min-width: 0; padding: 0 40px 80px; }
   background: rgba(246, 244, 238, .92); backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line);
 }
-.toolbar-label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
-.toolbar-hint { font-size: .85rem; color: var(--faint); }
-.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-.seg button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; font: inherit; font-size: .88rem; color: var(--soft); cursor: pointer; }
-.seg button.on { background: var(--ink); color: #fff; }
-.opts { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-.opts button {
-  border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
-  padding: 5px 12px; font: inherit; font-size: .82rem; color: var(--soft); cursor: pointer;
+/* filter buttons: icon (+ a short label where an icon alone can't say it) */
+.filters { display: inline-flex; gap: 6px; }
+.filters button, .clear-filters {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  height: 36px; min-width: 36px; padding: 0 11px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+  font: inherit; font-size: .82rem; font-weight: 600; color: var(--soft); cursor: pointer;
 }
-.opts button.on { background: var(--green-tint); border-color: var(--green); color: var(--green); font-weight: 600; }
+.filters button.icon, .clear-filters { padding: 0; }
+.filters button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.clear-filters { margin-left: auto; } /* pinned to the right end of the toolbar */
+.clear-filters:hover { border-color: var(--ink); color: var(--ink); }
+.clear-filters[hidden] { display: none; }
 .voice-note { display: none; flex-basis: 100%; margin: 0; padding: 7px 12px; border-radius: 8px; background: var(--gold-tint); color: #4d4426; font-size: .86rem; }
 body.no-voice.voice-checked .voice-note { display: block; }
 
 /* ---------- category header ---------- */
 .cat-head { padding: 34px 0 8px; }
-.eyebrow { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--green); }
 h1 { margin: 4px 0 10px; font: 600 2.4rem/1.15 var(--serif); }
 .lead { max-width: 720px; margin: 0; font-size: 1.08rem; color: var(--soft); }
 
@@ -205,7 +206,6 @@ body.test-pt .d-line:not(.d-you) { cursor: default; }
 body:is(.test-pt, .test-en) .card.q:not(.revealed) { border-top-color: var(--gold); }
 body:is(.test-pt, .test-en) li.q { border-radius: 6px; }
 body:is(.test-pt, .test-en) li.q:hover { background: var(--gold-tint); }
-.q:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* Got it / Still learning: shown on a revealed card while testing */
 .grade { display: none; }
@@ -225,7 +225,7 @@ kbd { font: 600 .68rem var(--sans); padding: 0 5px; border: 1px solid currentCol
 }
 .card.st-known::before { content: "✓ Known"; background: var(--green); }
 .card.st-learning::before { content: "Learning"; background: var(--gold); }
-body.skip-known:is(.test-pt, .test-en) .card.st-known { display: none; }
+body.skip-known .card.st-known { display: none; }
 
 /* progress line under a page title */
 .progress { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; font-size: .88rem; color: var(--soft); }
@@ -265,7 +265,7 @@ td:first-child { font-weight: 600; }
 .empty, .error { margin-top: 60px; color: var(--soft); font-size: 1.05rem; }
 
 /* ---------- small screens ---------- */
-.menu-btn, .opts-toggle, .backdrop { display: none; }
+.menu-btn, .backdrop { display: none; }
 @media (max-width: 820px) {
   html { scroll-padding-top: 66px; }
   body { grid-template-columns: 1fr; }
@@ -298,17 +298,8 @@ td:first-child { font-weight: 600; }
   .subnav button { padding: 6px 8px; }
 
   main { padding: 0 12px 60px; }
-  /* The self-test bar scrolls away with the page and keeps to one row; Options opens the rest. */
+  /* The filter bar scrolls away with the page, in one row. */
   .toolbar { position: static; margin: 0 -12px; padding: 8px 10px; gap: 6px; backdrop-filter: none; }
-  .toolbar-label, .toolbar-hint { display: none; }
-  .seg button { padding: 6px 8px; font-size: .8rem; }
-  .opts-toggle {
-    display: inline-block; border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
-    padding: 6px 10px; font: inherit; font-size: .8rem; color: var(--soft); cursor: pointer;
-  }
-  .toolbar.opts-open .opts-toggle { border-color: var(--green); color: var(--green); }
-  .opts { display: none; flex-basis: 100%; }
-  .toolbar.opts-open .opts { display: inline-flex; }
   h1 { font-size: 1.9rem; }
   .examples li, .words li { grid-template-columns: 1fr 28px 1fr; }
   .e-en, .w-en { grid-column: 1 / -1; margin-top: -4px; }

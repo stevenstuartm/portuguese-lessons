@@ -1,7 +1,6 @@
 PT.register({
   id: "nouns",
   title: "Common Nouns",
-  intro: "Everyday nouns that don't belong to one theme, grouped by area of life. Animals, everyday objects, food, the home, the body, clothing, family and weather have their own topics.",
   sections: [
     {
       type: "cards",

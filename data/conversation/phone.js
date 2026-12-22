@@ -1,7 +1,6 @@
 PT.register({
   id: "phone",
   title: "Phone & WhatsApp",
-  intro: "Phone calls, messaging, and the shorthand Brazilians use in texts. Almost everyone in Brazil uses WhatsApp for everything.",
   sections: [
     {
       type: "cards",

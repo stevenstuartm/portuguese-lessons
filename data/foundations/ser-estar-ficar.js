@@ -19,7 +19,7 @@ PT.register({
     {
       type: "conjugation",
       title: "The forms",
-      intro: "Present tense. Each verb changes its whole shape, so learn these by heart.",
+      intro: "Present tense.",
       verbs: [
         { inf: "ser", say: "sayr", en: "to be (what it is)", forms: [["sou", "soh"], ["é", "eh"], ["somos", "SÕ-moos"], ["são", "sãw"]] },
         { inf: "estar", say: "ees-TAR", en: "to be (how / where now)", forms: [["estou", "ees-TOH"], ["está", "ees-TAH"], ["estamos", "ees-TÃ-moos"], ["estão", "ees-TÃW"]], note: "In speech the *es-* is usually dropped: *tô*, *tá*, *tamos*, *tão*." },

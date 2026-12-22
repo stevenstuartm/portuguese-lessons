@@ -1,7 +1,6 @@
 PT.register({
   id: "more-tenses",
   title: "Remaining Tenses",
-  intro: "“Would,” the formal future, “have been doing,” “had done,” and other common verb patterns beyond the core tenses in [[verb-system]].",
   sections: [
     {
       type: "conjugation",
@@ -81,10 +80,6 @@ PT.register({
         { pt: "Precisa-se", say: "preh-SEE-zuh-see", en: "Help wanted", ex: ["Precisa-se de garçom.", "Waiter wanted."] },
         { pt: "Fala-se inglês", say: "FAH-luh-see ĩ-GLAYS", en: "English spoken" },
       ],
-    },
-    {
-      type: "tip",
-      text: "Books also show a one-word “had done” (*falara*). It's literary and you won't need it in speech.",
     },
   ],
 });

@@ -1,7 +1,7 @@
 PT.register({
   id: "cognates",
   title: "Cognate Patterns",
-  intro: "Many English words become Portuguese by swapping the ending. Each swap below works for hundreds of words.",
+  intro: "Many English words become Portuguese by swapping the ending.",
   sections: [
     {
       type: "patterns",
@@ -102,13 +102,9 @@ PT.register({
       ],
     },
     {
-      type: "tip",
-      text: "These patterns work for most words, not all. When a guess is wrong, people almost always understand you anyway.",
-    },
-    {
       type: "cards",
       title: "False friends",
-      intro: "Words that look like English but mean something else. More are in [[false-friends]].",
+      intro: "More are in [[false-friends]].",
       items: [
         { pt: "puxar", say: "poo-SHAR", en: "to pull", note: "Not “push.” Push is *empurrar*. You'll see both on doors." },
         { pt: "os parentes", say: "oos pah-RẼ-chees", en: "relatives", note: "Not “parents.” Parents are *os pais*." },

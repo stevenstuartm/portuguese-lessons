@@ -1,7 +1,7 @@
 PT.register({
   id: "personal-infinitive",
   title: "Personal Infinitive",
-  intro: "Portuguese can add person endings to a verb's basic form, to show who is doing it. English has nothing like it.",
+  intro: "Portuguese can add person endings to a verb's basic form, to show who is doing it.",
   sections: [
     {
       type: "concept",

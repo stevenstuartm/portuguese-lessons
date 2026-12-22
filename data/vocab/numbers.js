@@ -1,7 +1,6 @@
 PT.register({
   id: "numbers",
   title: "Numbers",
-  intro: "Counting, building big numbers, order (first, second), and money.",
   sections: [
     {
       type: "cards",

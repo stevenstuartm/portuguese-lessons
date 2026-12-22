@@ -1,7 +1,6 @@
 PT.register({
   id: "survival",
   title: "Survival Phrases",
-  intro: "The phrases needed most often. Learn each one as a whole chunk; no grammar is needed to use them.",
   sections: [
     {
       type: "cards",

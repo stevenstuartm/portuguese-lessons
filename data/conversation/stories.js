@@ -1,7 +1,6 @@
 PT.register({
   id: "stories",
   title: "Telling Stories",
-  intro: "Telling what happened, keeping a story moving, and reacting when someone tells you one.",
   sections: [
     {
       type: "concept",

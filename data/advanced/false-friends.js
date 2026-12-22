@@ -1,7 +1,7 @@
 PT.register({
   id: "false-friends",
   title: "False Friends",
-  intro: "Words that look like English but mean something else. The twelve most common (*puxar*, *parentes*, *assistir*…) are in [[cognates]]; these are the rest worth knowing.",
+  intro: "The twelve most common (*puxar*, *parentes*, *assistir*…) are in [[cognates]].",
   sections: [
     {
       type: "cards",
@@ -49,7 +49,6 @@ PT.register({
     {
       type: "cards",
       title: "English words with Brazilian meanings",
-      intro: "Borrowed from English, but used differently.",
       items: [
         { pt: "o motel", say: "oo moh-TEHW", en: "love hotel", note: "Rented by the hour by couples. For a roadside motel, say *hotel*." },
         { pt: "o outdoor", say: "oo ow-chee-DAWR", en: "billboard" },

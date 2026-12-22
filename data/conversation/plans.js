@@ -1,7 +1,6 @@
 PT.register({
   id: "plans",
   title: "Plans & Invitations",
-  intro: "Inviting people, setting a time and place, saying yes or no, and changing plans. Most of this happens on WhatsApp.",
   sections: [
     {
       type: "concept",

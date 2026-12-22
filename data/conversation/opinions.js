@@ -1,7 +1,7 @@
 PT.register({
   id: "opinions",
   title: "Opinions & Discussion",
-  intro: "Giving and asking for opinions, agreeing, disagreeing politely and steering a conversation. Short reactions like *depende* and *tanto faz* are in [[connectors]].",
+  intro: "Short reactions like *depende* and *tanto faz* are in [[connectors]].",
   sections: [
     {
       type: "concept",

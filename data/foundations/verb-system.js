@@ -1,7 +1,7 @@
 PT.register({
   id: "verb-system",
   title: "How Verbs Work",
-  intro: "Most verbs follow one of three patterns. Learn the patterns once, and you can use thousands of verbs. Irregular verbs are listed in [[verbs]].",
+  intro: "Most verbs follow one of three patterns. Irregular verbs are listed in [[verbs]].",
   sections: [
     {
       type: "concept",
@@ -86,7 +86,7 @@ PT.register({
     {
       type: "conjugation",
       title: "Past, ongoing: the irregular verbs",
-      intro: "Only four verbs break the imperfect pattern. They are very common.",
+      intro: "Only four verbs break the imperfect pattern.",
       verbs: [
         { inf: "ser", say: "sayr", en: "to be (what it is)", forms: [["era", "EH-ruh"], ["era", "EH-ruh"], ["éramos", "EH-ruh-moos"], ["eram", "EH-rãw"]], note: "*Era uma vez…* = Once upon a time…" },
         { inf: "ter", say: "tayr", en: "to have", forms: [["tinha", "CHEE-nyuh"], ["tinha", "CHEE-nyuh"], ["tínhamos", "CHEE-nyuh-moos"], ["tinham", "CHEE-nyãw"]], note: "*Tinha* also means “there was / there were”: *Tinha muita gente.* (There were a lot of people.)" },
@@ -115,10 +115,6 @@ PT.register({
         { pt: "Abre a porta, por favor.", say: "AH-bree uh PAWR-tuh poor fah-VOHR", en: "Open the door, please." },
         { pt: "Espere aqui.", say: "ees-PEH-ree ah-KEE", en: "Wait here. (polite / on a sign)" },
       ],
-    },
-    {
-      type: "tip",
-      text: "The other tenses (the subjunctive, conditional and the rest) are in the Advanced group.",
     },
   ],
 });

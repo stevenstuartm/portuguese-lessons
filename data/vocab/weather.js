@@ -26,7 +26,6 @@ PT.register({
     {
       type: "cards",
       title: "When it changes",
-      intro: "São Paulo weather can change several times in a day. People joke that the city has four seasons in one day.",
       items: [
         { pt: "Caiu um temporal.", say: "kah-EEW ũ tẽ-poh-RAW", en: "There was a downpour.", note: "*temporal* = a short, heavy storm, typical of summer afternoons." },
         { pt: "Parou de chover.", say: "pah-ROH jee shoh-VAYR", en: "It stopped raining." },

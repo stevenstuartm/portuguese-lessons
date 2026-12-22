@@ -1,7 +1,6 @@
 PT.register({
   id: "verb-combinations",
   title: "Verb + Verb",
-  intro: "Much of everyday meaning comes from two verbs together: “have to go,” “just arrived,” “stopped smoking.” Learn each pattern as one unit.",
   sections: [
     {
       type: "concept",

@@ -1,7 +1,6 @@
 PT.register({
   id: "animals",
   title: "Animals",
-  intro: "Pets, farm animals, wildlife you'll hear about in Brazil, insects, and a few everyday expressions that use animals.",
   sections: [
     {
       type: "cards",

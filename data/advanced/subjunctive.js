@@ -167,9 +167,5 @@ PT.register({
         { pt: "Seja o que Deus quiser.", say: "SAY-zhuh oo kee dehws kee-ZEHR", en: "Whatever will be, will be." },
       ],
     },
-    {
-      type: "tip",
-      text: "A wrong verb form here rarely causes confusion. The trigger phrases are the part worth memorizing whole.",
-    },
   ],
 });

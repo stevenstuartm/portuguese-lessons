@@ -1,7 +1,6 @@
 PT.register({
   id: "prepositions",
   title: "Prepositions & Place",
-  intro: "Small words for “in,” “with,” “for” and so on, then words for where things are and how you get there.",
   sections: [
     {
       type: "cards",

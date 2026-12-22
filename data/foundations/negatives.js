@@ -1,7 +1,6 @@
 PT.register({
   id: "negatives",
   title: "Negatives & Quantity Words",
-  intro: "How to say no, nothing, nobody and never, and the words for some, all, any and each.",
   sections: [
     {
       type: "concept",

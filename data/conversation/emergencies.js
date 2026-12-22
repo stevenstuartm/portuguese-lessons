@@ -1,7 +1,7 @@
 PT.register({
   id: "emergencies",
   title: "Problems & Emergencies",
-  intro: "Emergency numbers, getting help, reporting a theft, and everyday things going wrong. Health words are in [[body-health]].",
+  intro: "Health words are in [[body-health]].",
   sections: [
     {
       type: "table",
@@ -46,10 +46,6 @@ PT.register({
         { pt: "a embaixada · o consulado", say: "uh ẽ-bai-SHAH-duh · oo kõ-soo-LAH-doo", en: "embassy · consulate" },
         { pt: "o seguro", say: "oo seh-GOO-roo", en: "insurance" },
       ],
-    },
-    {
-      type: "tip",
-      text: "Phones are the most common target for thieves. On the street, keep yours out of sight, especially near the curb and in car windows.",
     },
     {
       type: "cards",

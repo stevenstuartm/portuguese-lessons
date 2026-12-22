@@ -17,7 +17,9 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
   };
-  const settings = Object.assign({ shuffle: false, skipKnown: false, slow: false, autoSpeak: false }, store.get("pt-settings", {}));
+  const settings = Object.assign({ shuffle: false, skipKnown: false }, store.get("pt-settings", {}));
+  delete settings.slow; // retired options, still in older saved settings
+  delete settings.autoSpeak;
   // card key → "known" | "learning"
   const progress = store.get("pt-progress", {});
   const saveProgress = () => store.set("pt-progress", progress);
@@ -114,7 +116,7 @@
     const u = new SpeechSynthesisUtterance(clean);
     u.lang = "pt-BR";
     if (voice) u.voice = voice;
-    u.rate = settings.slow ? 0.65 : 0.9;
+    u.rate = 0.9;
     return u;
   }
   function speak(text) {
@@ -136,7 +138,6 @@
     });
   }
   const play = (text) => `<button class="play" type="button" data-speak="${esc(text)}" aria-label="Listen" title="Listen">▶</button>`;
-  const speakTarget = (el) => (el.matches("[data-speak]") ? el : $("[data-speak]", el));
 
   // ---------- section renderers (one per content type) ----------
   const exLine = (ex) =>
@@ -147,7 +148,7 @@
   function cardOpen(s, it, cls) {
     const k = itemKey(ctx.topic, s, it);
     const st = progress[k];
-    return `<article class="card q${cls ? " " + cls : ""}${st ? " st-" + st : ""}" tabindex="0" data-key="${esc(k)}">`;
+    return `<article class="card q${cls ? " " + cls : ""}${st ? " st-" + st : ""}" data-key="${esc(k)}">`;
   }
   const gradeBar = `
           <div class="grade">
@@ -156,7 +157,7 @@
           </div>`;
   // a revealable row: concept examples, sound words, pattern words
   const rowItem = (cls, w) => `
-            <li class="q" tabindex="0" data-ft="${esc(norm(plain(w.pt)))}"><span class="${cls}-pt">${esc(w.pt)}</span>${play(w.pt)}<span class="say">${say(w.say)}</span><span class="${cls}-en">${inline(w.en)}</span></li>`;
+            <li class="q" data-ft="${esc(norm(plain(w.pt)))}"><span class="${cls}-pt">${esc(w.pt)}</span>${play(w.pt)}<span class="say">${say(w.say)}</span><span class="${cls}-en">${inline(w.en)}</span></li>`;
 
   const R = {
     concept: (s) => `
@@ -234,7 +235,7 @@
     dialogue: (s) => `
       <article class="card dialogue">
         <div class="d-head"><button class="play-all" type="button" data-play-all>▶ Play all</button></div>${s.lines.map((l) => `
-        <div class="d-line q${l[0] === "You" ? " d-you" : ""}" tabindex="0" data-speak="${esc(l[1])}" data-ft="${esc(norm(plain(l[1])))}">
+        <div class="d-line q${l[0] === "You" ? " d-you" : ""}" data-speak="${esc(l[1])}" data-ft="${esc(norm(plain(l[1])))}">
           <span class="d-who">${esc(l[0])}</span>
           <div><div class="d-pt">${inline(l[1])}${play(l[1])}</div><div class="d-en">${inline(l[2])}</div></div>
         </div>`).join("")}
@@ -356,7 +357,10 @@
     }
     updateProgress();
     updateReviewCount();
-    if (!keepScroll) window.scrollTo(0, 0);
+    if (restoreY !== null) {
+      window.scrollTo(0, restoreY);
+      restoreY = null;
+    } else if (!keepScroll) window.scrollTo(0, 0);
   }
 
   function renderCategory(cat, entry, keepScroll, sectionId) {
@@ -364,7 +368,6 @@
     const slugs = sectionSlugs(cat);
     $("#content").innerHTML = `
       <header class="cat-head">
-        <p class="eyebrow">${esc(entry.group)}</p>
         <h1>${inline(cat.title)}</h1>
         ${cat.intro ? `<p class="lead">${inline(cat.intro)}</p>` : ""}
         <p class="progress" id="progress"></p>
@@ -373,8 +376,9 @@
       ${pager(entry)}`;
     setActive(entry.id, cat);
     document.title = `${cat.title} · Português`;
+    const restoring = restoreY !== null; // back from a cleared search: keep the old place, not the section
     afterRender(keepScroll || !!sectionId || !!pendingFind);
-    goToTarget(sectionId);
+    if (!restoring) goToTarget(sectionId);
   }
 
   // ---------- search ----------
@@ -426,13 +430,12 @@
     document.title = "Search · Português";
     const head = (lead) => `
       <header class="cat-head">
-        <p class="eyebrow">Search</p>
         <h1>${q.trim() ? `“${esc(q.trim())}”` : "Search"}</h1>
         <p class="lead">${lead}</p>
       </header>`;
     const nq = norm(q.trim());
     if (nq.length < 2) {
-      $("#content").innerHTML = head("Type at least two letters, in Portuguese or English. Accents are optional: <em class=\"pt-inline\">voce</em> finds <em class=\"pt-inline\">você</em>.");
+      $("#content").innerHTML = head("Accents are optional: <em class=\"pt-inline\">voce</em> finds <em class=\"pt-inline\">você</em>.");
       return;
     }
     if (!searchIndex) $("#content").innerHTML = head("Searching…");
@@ -504,12 +507,10 @@
 
     $("#content").innerHTML = `
       <header class="cat-head">
-        <p class="eyebrow">Practice</p>
         <h1>Review</h1>
-        <p class="lead">Every card you've marked <em class="pt-inline">Still learning</em>, from all topics. Mark a card <em class="pt-inline">Got it</em> to take it off this list.</p>
         <p class="progress" id="progress"></p>
       </header>
-      ${html || `<p class="empty">Nothing to review yet. Choose <strong>Hide Portuguese</strong> or <strong>Hide English</strong>, reveal a card, and press <strong>Still learning</strong> to add it here.</p>`}`;
+      ${html || `<p class="empty">Nothing to review. Cards you mark <strong>Still learning</strong> collect here.</p>`}`;
     document.title = "Review · Português";
     afterRender(keepScroll);
   }
@@ -567,27 +568,41 @@
   }
 
   // Typing searches as you go. The first keystroke adds a history entry, so Back returns to where you were.
+  // Clearing the box does the same: it goes back to the page and scroll position the search started from.
+  let restoreY = null; // a scroll position to return to on the next render
   function wireSearch() {
     const input = $("#search");
-    if (window.matchMedia("(pointer: coarse)").matches) input.placeholder = "Search"; // no "/" key on a phone
+    const onSearch = () => /^#search(\/|$)/.test(location.hash);
     let timer;
+    let origin = null; // { y } of the page the search started from
     input.addEventListener("input", () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        const h = "#search/" + encodeURIComponent(input.value.trim());
-        if (/^#search(\/|$)/.test(location.hash)) history.replaceState(null, "", h);
-        else history.pushState(null, "", h);
+        const q = input.value.trim();
+        if (!q) {
+          if (!onSearch()) return;
+          if (origin) {
+            restoreY = origin.y;
+            origin = null;
+            history.back(); // the hashchange re-renders the page
+          } else {
+            history.replaceState(null, "", location.pathname + location.search); // opened straight on a search
+            route();
+          }
+          return;
+        }
+        const h = "#search/" + encodeURIComponent(q);
+        if (onSearch()) history.replaceState(null, "", h);
+        else {
+          origin = { y: window.scrollY };
+          history.pushState(null, "", h);
+        }
         route();
       }, 150);
     });
+    // The phone keyboard's Go / Search key closes the keyboard, so the results show in full.
     input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        const first = $("#content .results a");
-        if (first) { e.preventDefault(); first.focus(); }
-      } else if (e.key === "Escape") {
-        input.value = "";
-        input.blur();
-      }
+      if (e.key === "Enter") input.blur();
     });
     // Start loading every topic as soon as the box is focused, so the first results come quickly.
     input.addEventListener("focus", () => buildIndex());
@@ -615,7 +630,6 @@
 
   function grade(card, st) {
     if (!card || !card.dataset.key) return;
-    const next = nextQ(card, 1); // before the card can disappear (Skip known)
     const k = card.dataset.key;
     progress[k] = st;
     saveProgress();
@@ -625,7 +639,6 @@
     });
     updateProgress();
     updateReviewCount();
-    if (next) focusQ(next);
   }
 
   function resetPage() {
@@ -641,15 +654,37 @@
   // ---------- self-test mode ----------
   const testing = () => document.body.classList.contains("test-pt") || document.body.classList.contains("test-en");
 
+  // Hide Portuguese / Hide English are toggles: pick one, pick it again to turn it off.
   function setMode(mode) {
     document.body.classList.remove("test-pt", "test-en");
     if (mode) document.body.classList.add(mode);
-    $$(".seg button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
+    $$("[data-mode]").forEach((b) => {
+      b.classList.toggle("on", b.dataset.mode === mode);
+      b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+    });
     $$(".revealed").forEach((c) => c.classList.remove("revealed"));
-    $("#hint").textContent = mode
-      ? "Click or press Space to reveal · G got it · L still learning · arrow keys move · P plays"
-      : "Hide a language to test yourself.";
     try { localStorage.setItem("pt-mode", mode); } catch (e) { /* ignore */ }
+    updateClear();
+  }
+
+  function currentMode() {
+    return document.body.classList.contains("test-pt") ? "test-pt" : document.body.classList.contains("test-en") ? "test-en" : "";
+  }
+
+  // Filters change which cards show, or their order.
+  const FILTER_OPTS = ["shuffle", "skipKnown"];
+  function updateClear() {
+    const btn = $("[data-clear]");
+    if (btn) btn.hidden = !(currentMode() || FILTER_OPTS.some((k) => settings[k]));
+  }
+
+  function clearFilters() {
+    const reorder = settings.shuffle;
+    FILTER_OPTS.forEach((k) => { settings[k] = false; });
+    store.set("pt-settings", settings);
+    setMode("");
+    applySettings();
+    if (reorder) route(true);
   }
 
   function applySettings() {
@@ -659,6 +694,7 @@
       b.setAttribute("aria-pressed", String(on));
     });
     document.body.classList.toggle("skip-known", settings.skipKnown);
+    updateClear();
   }
 
   function toggleOpt(name) {
@@ -669,26 +705,7 @@
   }
 
   function toggleReveal(el) {
-    const shown = el.classList.toggle("revealed");
-    if (shown && settings.autoSpeak && document.body.classList.contains("test-pt")) {
-      const t = speakTarget(el);
-      if (t) speak(t.dataset.speak);
-    }
-  }
-
-  // The test units you can move between: visible, and (in Hide Portuguese) not other speakers' dialogue lines.
-  function qs() {
-    const tp = document.body.classList.contains("test-pt");
-    return $$("#content .q").filter((el) => el.offsetParent !== null && !(tp && el.classList.contains("d-line") && !el.classList.contains("d-you")));
-  }
-  function nextQ(el, dir) {
-    const list = qs();
-    const i = list.indexOf(el);
-    return i < 0 ? null : list[i + dir] || null;
-  }
-  function focusQ(el) {
-    el.focus({ preventScroll: true });
-    el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    el.classList.toggle("revealed");
   }
 
   // ---------- menu: a drawer on small screens ----------
@@ -706,11 +723,6 @@
     if (t.closest(".menu-btn")) return setMenu(!document.body.classList.contains("menu-open"));
     // Picking a topic or section, or tapping outside, closes the drawer.
     if (t.closest(".backdrop") || (t.closest("#nav") && t.closest("a, [data-jump]"))) setMenu(false);
-    const optsBtn = t.closest(".opts-toggle");
-    if (optsBtn) {
-      const open = $(".toolbar").classList.toggle("opts-open");
-      return optsBtn.setAttribute("aria-expanded", String(open));
-    }
     const result = t.closest("[data-find]");
     if (result) pendingFind = { key: result.dataset.find, ft: result.dataset.findText };
     if (t.closest("a")) return; // links navigate; they never reveal a card
@@ -719,7 +731,8 @@
     const playBtn = t.closest(".play");
     if (playBtn) return speak(playBtn.dataset.speak);
     const modeBtn = t.closest("[data-mode]");
-    if (modeBtn) return setMode(modeBtn.dataset.mode);
+    if (modeBtn) return setMode(currentMode() === modeBtn.dataset.mode ? "" : modeBtn.dataset.mode);
+    if (t.closest("[data-clear]")) return clearFilters();
     const opt = t.closest("[data-opt]");
     if (opt) return toggleOpt(opt.dataset.opt);
     const gradeBtn = t.closest("[data-grade]");
@@ -732,37 +745,6 @@
     }
     const q = t.closest(".q");
     if (q && testing()) toggleReveal(q);
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); $(".menu-btn").focus(); return; }
-    const active = document.activeElement;
-    const typing = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA");
-    if (e.key === "/" && !typing) { e.preventDefault(); $("#search").focus(); $("#search").select(); return; }
-    if (typing) return;
-    const q = active && active.classList && active.classList.contains("q") ? active : null;
-    if (!q) {
-      // Nothing focused yet: → starts at the first card on screen.
-      if (e.key === "ArrowRight" && testing() && (!active || active === document.body)) {
-        const first = qs().find((el) => el.getBoundingClientRect().bottom > 80);
-        if (first) { e.preventDefault(); focusQ(first); }
-      }
-      return;
-    }
-    const key = e.key;
-    if (key === "Enter" || key === " ") {
-      if (testing()) { e.preventDefault(); toggleReveal(q); }
-    } else if (key === "ArrowRight" || key === "ArrowDown" || key === "ArrowLeft" || key === "ArrowUp") {
-      const n = nextQ(q, key === "ArrowRight" || key === "ArrowDown" ? 1 : -1);
-      if (n) { e.preventDefault(); focusQ(n); }
-    } else if (key === "p" || key === "P") {
-      const t = speakTarget(q);
-      if (t) speak(t.dataset.speak);
-    } else if (testing() && q.dataset.key && /^[gGlL]$/.test(key)) {
-      e.preventDefault();
-      grade(q, key.toLowerCase() === "g" ? "known" : "learning");
-    }
   });
 
   document.addEventListener("DOMContentLoaded", () => {

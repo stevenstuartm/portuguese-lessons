@@ -172,11 +172,10 @@ const glossaryTerms = [];
 const allProse = []; // [where, text] for the grammar-word check
 for (const [id, t] of Object.entries(topics)) {
   const f = t.file;
-  need(f, t, ["title", "intro"]);
+  need(f, t, ["title"]);
   if (!Array.isArray(t.sections) || !t.sections.length) { err(f, "no sections"); continue; }
   checkText(f, t.title, "title");
-  checkText(f, t.intro, "intro");
-  allProse.push([f, t.intro]);
+  if (t.intro) { checkText(f, t.intro, "intro"); allProse.push([f, t.intro]); }
   const slugs = new Map();
   const keys = new Map(); // progress keys within this topic
   const key = (k, where) => {

@@ -1,7 +1,7 @@
 PT.register({
   id: "work",
   title: "Work & the Office",
-  intro: "Talking about your job, meetings and video calls, emails, and everyday office requests. Job titles and work nouns are in [[nouns]].",
+  intro: "Job titles and work nouns are in [[nouns]].",
   sections: [
     {
       type: "cards",

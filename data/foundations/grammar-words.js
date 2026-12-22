@@ -1,7 +1,6 @@
 PT.register({
   id: "grammar-words",
   title: "Grammar Words",
-  intro: "Plain meanings for the grammar words used on these pages, with the Portuguese name in case you need to ask a teacher. Each one links to the topic that teaches it.",
   sections: [
     {
       type: "glossary",

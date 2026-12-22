@@ -1,7 +1,7 @@
 PT.register({
   id: "small-talk",
   title: "Greetings & Small Talk",
-  intro: "Greeting people, getting to know them, easy topics, and leaving politely. The most basic greetings are in [[survival]].",
+  intro: "The most basic greetings are in [[survival]].",
   sections: [
     {
       type: "concept",
@@ -66,7 +66,6 @@ PT.register({
     {
       type: "cards",
       title: "Asking politely",
-      intro: "Ways to soften a request. Brazilians use them often, even with friends.",
       items: [
         { pt: "Queria…", say: "keh-REE-uh", en: "I'd like…", ex: ["Queria um café, por favor.", "I'd like a coffee, please."], note: "Literally “I wanted.” Softer than *quero*." },
         { pt: "Será que você podia…?", say: "seh-RAH kee voh-SAY poh-JEE-uh", en: "Could you possibly…?", ex: ["Será que você podia me ajudar?", "Could you possibly help me?"] },

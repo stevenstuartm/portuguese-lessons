@@ -1,7 +1,6 @@
 PT.register({
   id: "clothing",
   title: "Clothing",
-  intro: "Clothes, shoes, accessories, and the words you need when trying things on.",
   sections: [
     {
       type: "cards",

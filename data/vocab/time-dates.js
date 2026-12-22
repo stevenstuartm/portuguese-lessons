@@ -1,7 +1,6 @@
 PT.register({
   id: "time-dates",
   title: "Time, Days & Dates",
-  intro: "Days, months, seasons, dates, telling the time, and words like today, always and next week.",
   sections: [
     {
       type: "cards",

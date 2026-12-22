@@ -1,7 +1,6 @@
 PT.register({
   id: "connectors",
   title: "Connectors & Fillers",
-  intro: "Words that link ideas, and the small words that make speech sound natural. Fillers are optional, but you'll hear them constantly.",
   sections: [
     {
       type: "cards",

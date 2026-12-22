@@ -1,7 +1,6 @@
 PT.register({
   id: "questions",
   title: "Question Words",
-  intro: "How to ask a question, and the words that start one.",
   sections: [
     {
       type: "concept",
